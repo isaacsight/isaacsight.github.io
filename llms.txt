@@ -27,7 +27,7 @@
 - [Shallows](https://isaacsight.com/projects/shallows.html): Shallows (浅瀬): a playable clay tide pool from Japan's Izu Peninsula. Five real shallow-water species with steering behaviors, collision, and a field guide. An interactive concept by Isaac Hernandez, built in three.js with fal-generated clay models.
 
 ## Client work and new projects
-- [Kéan Coffee bag labels](https://isaacsight.com/projects/kean-coffee.html): Kéan Coffee: six single-origin bag labels for 2027, each one colour and one animal from the country the coffee comes from, plus the Kaʻū and Kona Hawaii labels already printed and sold. Design and art direction by Isaac Hernandez, with AI-assisted illustration.
+- [Kéan Coffee bag labels](https://isaacsight.com/projects/kean-coffee.html): Kéan Coffee: six single-origin bag labels for 2027, each one colour and one animal from the country the coffee comes from. Design and art direction by Isaac Hernandez, with AI-assisted illustration.
 - [Four Orders](https://isaacsight.com/projects/four-orders.html): Four Orders: two poster series, Tokyo coffee-house orders and Seoul snack-shop orders, where the type does what the order does. Posters and 16-second loops by Isaac Hernandez, with AI-generated photography and type and motion written in code.
 
 ## Campaign concepts
