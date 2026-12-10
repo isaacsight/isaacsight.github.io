@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Films directed by Isaac Hernandez, each shown next to a breakdown of how it was made: 8 Skaters, 8 Countries, A Theory of Taste, Mad Pie and Third Steep.">
+<link rel="canonical" href="https://isaacsight.com/films.html">
+<title>Films, and how each was made — Isaac Hernandez</title>
+<style>
+  :root{--bg:#0e0e0e;--ink:#ecece8;--dim:#8d8d88;--line:#2a2a28;--coral:#e8543e;--mono:Menlo,ui-monospace,"SF Mono",monospace;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  a:focus-visible,video:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  header.top{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+  .who{font:14px var(--mono);color:var(--dim);margin:0 0 28px}
+  h1{font-size:clamp(40px,7vw,84px);line-height:.98;letter-spacing:-.03em;margin:0 0 24px;font-weight:700;max-width:14ch}
+  .lede{max-width:58ch;color:var(--dim);margin:0 0 36px}
+  .lede b{color:var(--ink);font-weight:500}
+  nav.asks{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+  nav.asks a{display:block;padding:18px 16px 20px 0;text-decoration:none;border-right:1px solid var(--line);padding-left:16px}
+  nav.asks a:first-child{padding-left:0}
+  nav.asks a:last-child{border-right:0}
+  nav.asks .n{display:inline-block;background:var(--coral);color:var(--bg);font-weight:700;width:30px;height:30px;line-height:30px;text-align:center;margin-bottom:12px}
+  nav.asks .t{display:block;font-weight:700;font-size:19px;line-height:1.2}
+  nav.asks a:hover .t{text-decoration:underline;text-underline-offset:4px}
+  section.ask{padding:56px 0 40px}
+  .head{display:flex;align-items:flex-start;gap:20px;margin-bottom:10px}
+  .head .n{flex:none;background:var(--coral);color:var(--bg);font-weight:700;font-size:28px;width:52px;height:52px;line-height:52px;text-align:center}
+  h2{font-size:clamp(30px,4.4vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0;font-weight:700}
+  .said{color:var(--dim);margin:14px 0 44px 72px;max-width:60ch}
+  h3{font:700 14px var(--mono);margin:0 0 20px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+  h3 span{color:var(--dim);font-weight:400}
+  .grid{display:grid;gap:36px 28px;margin-bottom:64px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  figure{margin:0}
+  figure video,figure img{display:block;width:100%;height:auto;background:#000}
+  .tall video,.tall img{aspect-ratio:9/16;object-fit:cover}
+  .four5 video,.four5 img{aspect-ratio:4/5;object-fit:cover}
+  figure video:fullscreen{object-fit:contain;aspect-ratio:auto}
+  figure video:-webkit-full-screen{object-fit:contain;aspect-ratio:auto}
+  figcaption{padding-top:14px}
+  figcaption strong{display:block;font-size:20px;line-height:1.2;letter-spacing:-.01em}
+  figcaption p{margin:6px 0 0;color:var(--dim);font-size:15px;line-height:1.45;max-width:46ch}
+  .how{font:13px/1.5 var(--mono);color:var(--ink);margin-top:10px !important}
+  .how i{font-style:normal;color:var(--coral)}
+  .covers{display:flex;align-items:center;gap:6px;margin:0 0 10px !important;font:13px var(--mono) !important;color:var(--dim)}
+  .covers .c{background:var(--coral);color:var(--bg);font-weight:700;width:22px;height:22px;line-height:22px;text-align:center}
+  .covers span:last-child{margin-left:4px}
+  figure{scroll-margin-top:24px}
+  .wide{grid-column:1/-1}
+  .pair{display:grid;grid-template-columns:1fr 3.16fr;gap:28px;margin-bottom:64px;align-items:start}
+  .look strong{display:block;font-size:20px;margin-bottom:12px}
+  .look ol{margin:0;padding-left:1.2em;color:var(--dim);font-size:15px;line-height:1.5}
+  .look li{margin-bottom:12px;padding-left:4px}
+  .look li::marker{color:var(--coral);font-weight:700}
+  .draft{border:1px dashed var(--coral);padding:16px 18px;margin:0 0 40px;font:13px/1.55 var(--mono);color:var(--coral)}
+  .draft b{display:block;margin-bottom:4px}
+  footer{padding:56px 0 90px;color:var(--dim);font-size:15px}
+  footer p{max-width:62ch;margin:0 0 12px}
+  footer b{color:var(--ink);font-weight:500}
+  @media (max-width:860px){
+    nav.asks{grid-template-columns:1fr 1fr} nav.asks a{border-right:0;border-bottom:1px solid var(--line);padding-left:0}
+    .g3,.g4{grid-template-columns:1fr 1fr} .said{margin-left:0}
+  }
+  @media (max-width:560px){.g2,.g3,.pair{grid-template-columns:1fr} .g4{grid-template-columns:1fr 1fr} h3{flex-direction:column;gap:4px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="who"><a href="/">Isaac Hernandez</a> · art director, Los Angeles · <a href="/brands.html">Brand work</a> · <a href="/reels.html">Reels</a></p>
+  <h1>Films, and how each was made.</h1>
+  <p class="lede">Each film sits next to a short breakdown of how it was built. <b>Press play for sound.</b></p>
+</div></header>
+
+<main>
+<section class="ask"><div class="wrap">
+  <h3>8 Skaters, 8 Countries <span>Thrasher's 2025 footage, rebuilt in paper</span></h3>
+  <div class="grid g2">
+    <figure id="thrasher">
+      <video controls preload="none" playsinline poster="/assets/films/thrasher-reel.jpg" src="/assets/films/thrasher-reel.mp4"></video>
+      <figcaption><strong>8 Skaters, 8 Countries</strong><p>Thrasher's 2025 skate footage rebuilt as a paper collage: each skater cut out frame by frame and pasted onto a photocopy of the spot, one paper colour per skater.</p>
+      <p class="how"><i>ME</i> direction, art direction, edit</p></figcaption>
+    </figure>
+    <figure id="thrasher-bd">
+      <video controls preload="none" playsinline poster="/assets/films/thrasher-making.jpg" src="/assets/films/thrasher-making.mp4"></video>
+      <figcaption><strong>8 Skaters, 8 Countries, how it was made</strong><p>Breakdown, 0:30. One frame built step by step: cut out the skater, photocopy the spot, paste it back. Then the next frame, the trick at real speed, the replay that keeps every pose, and every landing on a beat.</p>
+      <p class="how"><i>CODE</i> cut-outs, compositing and edit to the beat in Python</p></figcaption>
+    </figure>
+  </div>
+  <h3>A Theory of Taste · Mad Pie <span>Film on the left, breakdown on the right</span></h3>
+  <div class="pair">
+    <figure class="tall" id="taste">
+      <video controls preload="none" playsinline poster="/assets/a-theory-of-taste/poster.jpg" src="/assets/a-theory-of-taste/a-theory-of-taste.mp4"></video>
+      <figcaption><strong>A Theory of Taste</strong><p>Original film, 1:30. A white panel floats in an empty LA garage and 32 worlds pass through it, sliced on every bar.</p>
+      <p class="how"><i>ME</i> direction, art direction, edit</p></figcaption>
+    </figure>
+    <figure id="taste-bd">
+      <video controls preload="none" playsinline poster="/assets/films/taste-breakdown.jpg" src="/assets/films/taste-breakdown.mp4"></video>
+      <figcaption><strong>A Theory of Taste, in eight steps</strong><p>Breakdown. Rejected versions, the plate, corner tracking measured live from the footage, 32 worlds, the pin, slicing on the drop, the finishing pass.</p>
+      <p class="how"><i>CODE</i> tracking and compositing in Python and OpenCV, finish in Blender</p></figcaption>
+    </figure>
+    </div>
+  <div class="pair">
+    <figure class="tall" id="madpie">
+      <video controls preload="none" playsinline poster="/assets/mad-pie/poster.jpg" src="/assets/mad-pie/mad-pie.mp4"></video>
+      <figcaption><strong>Mad Pie</strong><p>Cartoon spot for Mad Pie, a made-up pizza shop. 0:27. Four colours on black.</p>
+      <p class="how"><i>ME</i> direction, art direction, edit &nbsp;<i>CODE</i> re-inking, compositing and assembly in Python</p></figcaption>
+    </figure>
+    <figure id="madpie-bd">
+      <video controls preload="none" playsinline poster="/assets/films/madpie-breakdown.jpg" src="/assets/films/madpie-breakdown.mp4"></video>
+      <figcaption><strong>Mad Pie, in seven steps</strong><p>Breakdown. The look, 15 keyframes, 30 clips, every frame re-inked into five flat colours, 14 cuts across three methods, the cut list against the track.</p>
+      <p class="how"><i>CODE</i> re-inking and assembly in Python</p></figcaption>
+    </figure>
+  </div>
+  <h3>Third Steep <span>One launch film, cut for two markets</span></h3>
+  <div class="grid g3">
+    <figure class="tall" id="thirdsteep"><video controls preload="none" playsinline poster="/assets/brands/ts-poster-us.jpg" src="/assets/brands/third-steep-us.mp4"></video>
+      <figcaption><strong>Third Steep, United States cut</strong><p>Launch film for Third Steep, a sparkling oolong tea brand I made from the name up. Three steeps, three pours, one can.</p><p class="how"><i>ME</i> brand, direction, edit</p></figcaption></figure>
+    <figure class="tall"><video controls preload="none" playsinline poster="/assets/brands/ts-poster-cn.jpg" src="/assets/brands/third-steep-cn.mp4"></video>
+      <figcaption><strong>Third Steep, China cut</strong><p>The same film with the pack and the words chosen for a gift-box launch. <a href="/brands.html#thirdsteep">See the brand</a>.</p></figcaption></figure>
+  </div>
+</div></section>
+</main>
+
+</body>
+</html>
