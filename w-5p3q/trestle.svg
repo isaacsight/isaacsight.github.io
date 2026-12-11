@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" font-family="Helvetica Neue,Arial,sans-serif" font-size="11" fill="none" stroke="#111">
+<rect width="800" height="460" fill="#fff" stroke="none"/>
+<!-- elevation of one module, 1px=5mm: top 2000 => 400, height 740 => 148 -->
+<g transform="translate(60,90)">
+<rect x="0" y="0" width="400" height="5" fill="#9AD4EE"/><rect x="0" y="5" width="400" height="5" fill="#e8dcc4"/>
+<path d="M40 10 L20 148 M60 10 L80 148 M40 10 L60 10" stroke-width="1.5"/>
+<path d="M340 10 L320 148 M360 10 L380 148 M340 10 L360 10" stroke-width="1.5"/>
+<line x1="-10" y1="148" x2="410" y2="148" stroke-width=".8"/>
+<g stroke-width=".8"><line x1="0" y1="-20" x2="400" y2="-20"/><line x1="0" y1="-26" x2="0" y2="-14"/><line x1="400" y1="-26" x2="400" y2="-14"/>
+<line x1="430" y1="0" x2="430" y2="148"/><line x1="424" y1="0" x2="436" y2="0"/><line x1="424" y1="148" x2="436" y2="148"/></g>
+<g fill="#111" stroke="none"><text x="200" y="-26" text-anchor="middle">2,000</text><text x="442" y="78">740</text><text x="0" y="175">FRONT ELEVATION · ONE MODULE</text></g>
+</g>
+<!-- side elevation trestle, 1px=4mm: 800 deep -> 200, 740 high ->185 -->
+<g transform="translate(560,80)">
+<rect x="0" y="0" width="200" height="6" fill="#9AD4EE"/><rect x="0" y="6" width="200" height="5" fill="#e8dcc4"/>
+<path d="M30 11 L100 11 L170 11 L190 196 L150 196 L100 60 L50 196 L10 196 Z" fill="#f3ead8" stroke-width="1.5"/>
+<circle cx="100" cy="36" r="11" fill="#fff" stroke-width="1.2"/>
+<rect x="94" y="120" width="12" height="40" fill="#fff" stroke-width="1"/>
+<circle cx="100" cy="140" r="4" fill="#5a3b2e" stroke="none"/>
+<g fill="#111" stroke="none"><text x="0" y="222">SIDE · A-FRAME TRESTLE</text><text x="0" y="238" font-size="10">18 mm birch ply · Ø45 finger pull</text><text x="0" y="252" font-size="10">slot joint + beech wedge, no tools</text></g>
+</g>
+<g fill="#111" stroke="none" font-size="10"><text x="60" y="320">TOP · 18 mm birch ply + 2.5 mm linoleum, sky blue</text><text x="60" y="336">Edges left raw and oiled; each part pencil-numbered for assembly</text><text x="60" y="352">One person, two minutes per module; flat-packs to 2,000 × 800 × 120</text><text x="60" y="420">FIXTURE SHEET · CONCEPT, NOT FOR FABRICATION</text></g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Helvetica Neue,Arial,sans-serif" font-size="11" fill="none" stroke="#111">
+<rect width="800" height="560" fill="#fff" stroke="none"/>
+<!-- room 7000 x 4500 at 1px=10mm, origin 50,60 -->
+<rect x="50" y="60" width="700" height="450" stroke-width="6"/>
+<!-- shopfront glazing on bottom wall -->
+<line x1="120" y1="510" x2="560" y2="510" stroke="#fff" stroke-width="7"/>
+<line x1="120" y1="507" x2="560" y2="507" stroke-width="1"/><line x1="120" y1="513" x2="560" y2="513" stroke-width="1"/>
+<!-- door -->
+<line x1="600" y1="510" x2="690" y2="510" stroke="#fff" stroke-width="7"/>
+<path d="M600 510 L600 420 A90 90 0 0 1 690 510" stroke-width="1" stroke-dasharray="3 3"/>
+<!-- pegboard back wall -->
+<rect x="80" y="64" width="640" height="10" fill="#e8dcc4" stroke-width="1"/>
+<!-- table modules 2000 x 800 each, y 230-310 -->
+<g stroke-width="1.2">
+<rect x="100" y="240" width="200" height="80" fill="#9AD4EE"/>
+<rect x="300" y="240" width="200" height="80" fill="#9AD4EE"/>
+<rect x="500" y="240" width="200" height="80" fill="#9AD4EE" fill-opacity=".35" stroke-dasharray="5 4"/>
+</g>
+<g stroke-width="2"><line x1="115" y1="236" x2="115" y2="324"/><line x1="285" y1="236" x2="285" y2="324"/><line x1="315" y1="236" x2="315" y2="324"/><line x1="485" y1="236" x2="485" y2="324"/><line x1="515" y1="236" x2="515" y2="324"/><line x1="685" y1="236" x2="685" y2="324" stroke-dasharray="4 3"/></g>
+<!-- stools -->
+<g fill="#e8dcc4" stroke-width="1"><circle cx="160" cy="215" r="14"/><circle cx="240" cy="215" r="14"/><circle cx="360" cy="215" r="14"/><circle cx="440" cy="215" r="14"/><circle cx="160" cy="345" r="14"/><circle cx="240" cy="345" r="14"/><circle cx="360" cy="345" r="14"/><circle cx="440" cy="345" r="14"/></g>
+<!-- stool stack + lounge chair -->
+<rect x="700" y="120" width="36" height="36" fill="#e8dcc4" stroke-width="1"/><rect x="694" y="380" width="46" height="50" rx="14" fill="#5a3b2e" stroke="none"/>
+<!-- pins -->
+<g font-weight="700" text-anchor="middle" stroke="none">
+<circle cx="200" cy="100" r="13" fill="#111"/><text x="200" y="104" fill="#fff">1</text>
+<circle cx="400" cy="100" r="13" fill="#111"/><text x="400" y="104" fill="#fff">2</text>
+<circle cx="600" cy="100" r="13" fill="#111"/><text x="600" y="104" fill="#fff">3</text>
+<circle cx="600" cy="280" r="11" fill="#999"/><text x="600" y="284" fill="#fff">+</text>
+<circle cx="340" cy="470" r="22" fill="#9AD4EE"/><text x="340" y="474" fill="#111" font-size="10">WIP</text>
+</g>
+<!-- dims -->
+<g stroke-width=".8" fill="#111" stroke="#111">
+<line x1="50" y1="32" x2="750" y2="32"/><line x1="50" y1="26" x2="50" y2="38"/><line x1="750" y1="26" x2="750" y2="38"/>
+<line x1="778" y1="60" x2="778" y2="510"/><line x1="772" y1="60" x2="784" y2="60"/><line x1="772" y1="510" x2="784" y2="510"/>
+<line x1="100" y1="400" x2="700" y2="400" stroke-dasharray="2 3"/>
+</g>
+<g fill="#111" stroke="none">
+<text x="400" y="26" text-anchor="middle">7,000</text>
+<text x="790" y="290" transform="rotate(90 790 290)" text-anchor="middle">4,500</text>
+<text x="400" y="395" text-anchor="middle">TABLE 6,000 · 3 × 2,000 × 800 MODULES</text>
+<text x="600" y="232" text-anchor="middle" font-size="10">MODULE 3 · BUILT ON SITE</text>
+<text x="400" y="90" text-anchor="middle" font-size="10">PEGBOARD · PARTS WALL</text>
+<text x="340" y="535" text-anchor="middle" font-size="10">SHOPFRONT GLAZING</text>
+<text x="645" y="535" text-anchor="middle" font-size="10">ENTRY</text>
+<text x="50" y="550" font-size="10">PLAN · 1:50 (CONCEPT) · mm</text>
+</g>
+</svg>
