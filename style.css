@@ -132,3 +132,4 @@ body{font-size:var(--t-m);line-height:1.5;-webkit-font-smoothing:antialiased;tex
 .site-footer{padding-block:var(--s-4);font-size:var(--t-xs)}
 .site-footer a+a{margin-left:var(--s-2)}
 @media(max-width:700px){.work-section{padding-block:var(--s-6) 0}.case-section{padding-block:var(--s-6)}.about{padding-block:var(--s-7) var(--s-6)}.card-meta h3{font-size:26px}}
+.copy-email{display:block;margin-top:14px;background:none;border:0;padding:0;font-size:14px;color:var(--muted);text-decoration:underline;cursor:pointer}.copy-email:hover{color:var(--ink)}

@@ -7,17 +7,19 @@
 <link rel="canonical" href="https://isaacsight.com/films.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e8ff65'/%3E%3Ctext x='8' y='47' font-family='Arial' font-size='42' font-weight='bold'%3Eih%3C/text%3E%3C/svg%3E">
 <title>Films, and how each was made — Isaac Hernandez</title>
+<link rel="stylesheet" href="/style.css?v=12">
+<script src="/site.js?v=5" defer></script>
 <style>
-  :root{--bg:#0e0e0e;--ink:#ecece8;--dim:#8d8d88;--line:#2a2a28;--coral:#e8543e;--mono:Menlo,ui-monospace,"SF Mono",monospace;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  :root{--bg:var(--paper);--dim:#5b5b55;--coral:#c24719;--mono:Text,Arial,sans-serif;--sans:Text,Arial,sans-serif}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
   a{color:inherit}
   a:focus-visible,video:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-  header.top{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+  .wrap{padding-inline:var(--pad)}
+  header.top{padding:56px 0 40px;border-bottom:1px solid var(--line)}
   .who{font:14px var(--mono);color:var(--dim);margin:0 0 28px}
-  h1{font-size:clamp(40px,7vw,84px);line-height:.98;letter-spacing:-.03em;margin:0 0 24px;font-weight:700;max-width:14ch}
+  h1{font:800 clamp(56px,8.5vw,150px)/.9 Display,Impact,sans-serif;letter-spacing:-.026em;margin:0 0 28px;max-width:12ch}
   .lede{max-width:58ch;color:var(--dim);margin:0 0 36px}
   .lede b{color:var(--ink);font-weight:500}
   nav.asks{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
@@ -30,14 +32,14 @@
   section.ask{padding:56px 0 40px}
   .head{display:flex;align-items:flex-start;gap:20px;margin-bottom:10px}
   .head .n{flex:none;background:var(--coral);color:var(--bg);font-weight:700;font-size:28px;width:52px;height:52px;line-height:52px;text-align:center}
-  h2{font-size:clamp(30px,4.4vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0;font-weight:700}
+  h2{font-size:clamp(30px,4.4vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0;font-weight:400}
   .said{color:var(--dim);margin:14px 0 44px 72px;max-width:60ch}
   h3{font:700 14px var(--mono);margin:0 0 20px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
   h3 span{color:var(--dim);font-weight:400}
   .grid{display:grid;gap:36px 28px;margin-bottom:64px}
   .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
   figure{margin:0}
-  figure video,figure img{display:block;width:100%;height:auto;background:#000}
+  figure video,figure img{display:block;width:100%;height:auto;background:#111}
   .tall video,.tall img{aspect-ratio:9/16;object-fit:cover}
   .four5 video,.four5 img{aspect-ratio:4/5;object-fit:cover}
   figure video:fullscreen{object-fit:contain;aspect-ratio:auto}
@@ -59,21 +61,19 @@
   .look li::marker{color:var(--coral);font-weight:700}
   .draft{border:1px dashed var(--coral);padding:16px 18px;margin:0 0 40px;font:13px/1.55 var(--mono);color:var(--coral)}
   .draft b{display:block;margin-bottom:4px}
-  footer{padding:56px 0 90px;color:var(--dim);font-size:15px}
-  footer p{max-width:62ch;margin:0 0 12px}
-  footer b{color:var(--ink);font-weight:500}
-  @media (max-width:860px){
+    @media (max-width:860px){
     nav.asks{grid-template-columns:1fr 1fr} nav.asks a{border-right:0;border-bottom:1px solid var(--line);padding-left:0}
     .g3,.g4{grid-template-columns:1fr 1fr} .said{margin-left:0}
   }
   @media (max-width:560px){.g2,.g3,.pair{grid-template-columns:1fr} .g4{grid-template-columns:1fr 1fr} h3{flex-direction:column;gap:4px}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.sitenav{display:flex;flex-wrap:wrap;gap:8px 20px}.sitenav a{text-decoration:none}.sitenav a:hover,.sitenav a[aria-current]{text-decoration:underline}.sitenav b{font-weight:600}
+.site-header nav a[aria-current]{border-bottom:1px solid currentColor}
+.site-footer{margin-top:80px}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <nav class="who sitenav" aria-label="Main navigation"><a href="/"><b>Isaac Hernandez</b></a><a href="/#clients">Work</a><a href="/brands.html">Brands</a><a href="/films.html" aria-current="page">Films</a><a href="/campaigns.html">Concepts</a><a href="/#about">About</a><a href="mailto:isaacsight@gmail.com">Contact</a></nav>
+<a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="signature" href="/" aria-label="Isaac Hernandez home">Isaac<br>Hernandez<span class="signature-mark">✳</span></a><span class="header-note">Art director, Los Angeles<br>Brand · Packaging · Film</span><nav aria-label="Main navigation"><a href="/#clients">Work</a><a href="/brands.html">Brands</a><a href="/films.html" aria-current="page">Films</a><a href="/campaigns.html">Concepts</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></header>
+<header class="top" id="main"><div class="wrap">
   <h1>Films, and how each was made.</h1>
   <p class="lede">Each film sits next to a short breakdown of how it was built. <b>Press play for sound.</b></p>
 </div></header>
@@ -126,8 +126,7 @@
       <figcaption><strong>Third Steep, China cut</strong><p>The same film with the pack and the words chosen for a gift-box launch. <a href="/brands.html#thirdsteep">See the brand</a>.</p></figcaption></figure>
   </div>
 </div></section>
-</main>
-<footer class="wrap" style="border-top:1px solid var(--line);margin-top:80px;padding:40px 0 60px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;color:var(--dim);font-size:14px"><span>Isaac Hernandez © 2026</span><a href="mailto:isaacsight@gmail.com">isaacsight@gmail.com</a><a href="/">isaacsight.com</a><a href="/claude-code.html">Built with Claude Code</a></footer>
+</main><footer class="site-footer wrap"><span>Isaac Hernandez © 2026</span><span><a href="/#contact">Contact</a></span><a href="/claude-code.html">Built with Claude Code</a><a href="#main">Back to top</a></footer>
 
 </body>
 </html>
