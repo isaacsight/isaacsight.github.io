@@ -13,6 +13,7 @@
 
 ## Start here
 - [Home](https://isaacsight.com/): client work, films, concept brands, about and contact
+- [Built with Claude Code](https://isaacsight.com/claude-code.html): what Isaac builds with Claude Code. A custom MCP server for Ableton Live, this site and its automated checks, WebGL and three.js pieces, render pipelines and deploys
 - [Brand work](https://isaacsight.com/brands.html): identity, packaging and web. Client work for Kéan Coffee, Corazón Coffee Bar and Bo Bo Noir, then the concept brands Third Steep, Offcut, Evenfall and Low Tide Ding Co. (a surfboard repair shop in Bali)
 - [Films](https://isaacsight.com/films.html): 8 Skaters 8 Countries, A Theory of Taste, Mad Pie and Third Steep, each next to a breakdown of how it was made
 - [Interactive](https://isaacsight.com/interactive.html): live, playable brand worlds
