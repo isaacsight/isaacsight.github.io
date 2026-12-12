@@ -35,8 +35,6 @@
 - [Teenage Engineering EP/BC-1](https://isaacsight.com/projects/teenage-engineering-bc-1.html): Everyone's listening. A concept social loop for the Teenage Engineering EP/BC-1 CD player: the brand's own studio footage of the machine, with hand-drawn listeners lounging around it and a custom label printed on the spinning disc. A self-initiated concept by Isaac Hernandez with AI-assisted production.
 - [Graza](https://isaacsight.com/projects/graza.html): Sign your dinner. A concept campaign system for Graza olive oil: three vertical spots, a billboard and recipe cards, all built on one rule. A self-initiated concept by Isaac Hernandez with AI-assisted production.
 - [Fishwife](https://isaacsight.com/projects/fishwife.html): A postcard you can eat. A concept campaign for Fishwife: a 15-second collage animation, three collage posters and three in-context product photos. A self-initiated concept by Isaac Hernandez with AI-assisted production.
-- [Tracksmith](https://isaacsight.com/projects/tracksmith.html): Before the day has a name. A concept campaign for Tracksmith: a 30-second film and a six-frame photo story of one amateur runner's weekday morning in Boston. A self-initiated concept by Isaac Hernandez with AI-assisted production.
-- [Sportiefs Matcha](https://isaacsight.com/projects/sportiefs.html): Every good day has a warm-up. A concept campaign for Sportiefs Matcha: a 15-second stop-motion film and a six-image editorial series. A self-initiated concept by Isaac Hernandez with AI-assisted production.
 - [Vans](https://isaacsight.com/projects/vans.html): Property of the shop. A concept campaign for Vans: every independent skate shop gets its own checkerboard, dropped on Go Skateboarding Day with no media buy. A 13-slide case-study deck by Isaac Hernandez.
 
 ## Brand identities
@@ -54,7 +52,7 @@
 - [Reels](https://isaacsight.com/reels.html): Secondhand Morning: a 60-second original film in which a narrator that has never seen a morning pictures one from figures of speech taken literally; written, directed and cut by Claude Fable 5.2, produced by Isaac Hernandez, made on Higgsfield. Also: One prompt, every model: a 100-second reel that takes a single sentence through text-to-image, edit, image-to-video, text-to-audio, upscale and re-render on fal.ai. By Isaac Hernandez.
 
 ## Optional
-- [All campaign concepts](https://isaacsight.com/campaigns.html): Six self-initiated campaign concepts (Teenage Engineering, Graza, Fishwife, Tracksmith, Sportiefs Matcha, Vans), each with a case study. Creative direction and design by Isaac Hernandez with AI-assisted imagery.
+- [All campaign concepts](https://isaacsight.com/campaigns.html): Four self-initiated campaign concepts (Teenage Engineering, Graza, Fishwife, Vans), each with a case study. Creative direction and design by Isaac Hernandez with AI-assisted imagery.
 
 ## New campaign concepts (Nov 2026)
 - [CASA](https://isaacsight.com/projects/casa.html): a fictional Los Angeles design house shown in five continuous 10-second films with one palette, light and type system, with the full AI production process.
