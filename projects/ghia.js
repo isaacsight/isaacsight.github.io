@@ -8,6 +8,45 @@ const inks=[
 const friday=new Date()
 friday.setDate(friday.getDate()+((5-friday.getDay()+7)%7||7))
 day.value=friday.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})
+const dateDefault=day.value
+const demo=document.querySelector('#demo'), personal=document.querySelector('#personal')
+const terms=document.querySelector('#terms')
+let pilot=false, custom
+function mode(on){
+ if(on===pilot)return
+ if(on){
+  custom=[place.value,day.value,hour.value]
+  place.value='Café Pera · Sample'
+  day.value=dateDefault
+  hour.value='6'
+ }else{
+  [place.value,day.value,hour.value]=custom
+ }
+ pilot=on
+ for(const opt of hour.options)opt.hidden=opt.disabled=on && (+opt.value<5||+opt.value>7)
+ place.readOnly=day.readOnly=on
+ demo.setAttribute('aria-pressed',String(on))
+ personal.setAttribute('aria-pressed',String(!on))
+ terms.hidden=!on
+ feedback.textContent=''
+ draw()
+}
+demo.onclick=()=>mode(true)
+personal.onclick=()=>mode(false)
+document.querySelector('#try-demo').onclick=()=>mode(true)
+document.querySelector('.coaster').onclick=()=>mode(false)
+function ready(){
+ for(const input of [day,place]){
+  if(!input.value.trim()){
+   feedback.textContent=input===day?'Add a date first.':'Add a meeting place first.'
+   input.focus()
+   return false
+  }
+ }
+ feedback.textContent=''
+ render()
+ return true
+}
 let pending
 function draw(){
  cancelAnimationFrame(pending)
@@ -26,7 +65,7 @@ function render(){
  type('G H I A     /     L E   S P R I T Z     •     '+flavor.value.toUpperCase(),76,29,ink,'bold Arial')
  type('Meet me at',232,162,ink,'italic Georgia,serif')
  const n=+hour.value
- type(['','','','','four.','five.','six.','seven.','eight.','nine.'][n],405,222)
+ type(['','','','','four.','five.','six.','seven.','eight.','nine.'][n],382,n===8?188:206)
  c.save();c.translate(540,744)
  dot(14,21,300,ink);dot(0,0,300,ink);dot(0,0,294,fruit);dot(0,0,270,cream)
  for(let i=0;i<12;i++){
@@ -42,14 +81,15 @@ function render(){
  dot(0,0,38,ink);dot(0,0,14,cream)
  c.restore()
  type((day.value.trim()||'Friday')+'  /  '+n+' PM',1134,52,ink,'bold Arial')
- type(place.value.trim()||'The corner café',1210,64,ink,'italic Georgia,serif')
+ type(place.value.trim()||'Your meeting spot',pilot?1188:1209,pilot?48:60,ink,'italic Georgia,serif')
+ if(pilot)type('DEMO ONLY  /  5–7 PM  /  Two Le Spritz + shared olives',1228,30,ink,'bold Arial')
  const img=c.getImageData(0,0,1080,1350),d=img.data
  for(let i=0;i<d.length;i+=4){let g=(Math.random()-.5)*19;for(let j=0;j<3;j++)d[i+j]+=g}
  c.putImageData(img,0,0)
- canvas.setAttribute('aria-label',flavor.value+' invitation, '+(day.value||'Friday')+' at '+n+' PM, '+(place.value||'The corner café'))
+ canvas.setAttribute('aria-label',flavor.value+' invitation, '+(day.value||'Friday')+' at '+n+' PM, '+(place.value||'Your meeting spot'))
 }
-document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',draw))
-document.querySelector('#save').onclick=()=>{render();const a=document.createElement('a');a.download='meet-me-ghia.png';a.href=canvas.toDataURL();a.click()}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{feedback.textContent='';draw()}))
+document.querySelector('#save').onclick=()=>{if(!ready())return;const a=document.createElement('a');a.download='meet-me-ghia.png';a.href=canvas.toDataURL();a.click()}
 draw()
 
 const share=document.querySelector('#share'), feedback=document.querySelector('#feedback')
@@ -57,9 +97,8 @@ const png=blob=>new File([blob],'meet-me-ghia.png',{type:'image/png'})
 if(navigator.share && navigator.canShare?.({files:[png('')]})){
  share.hidden=false
  share.onclick=async()=>{
-  feedback.textContent=''
+  if(!ready())return
   try{
-   render()
    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
    if(!blob) throw Error('PNG unavailable')
    await navigator.share({files:[png(blob)]})
