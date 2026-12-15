@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Meet me at six. Ghia concept by Isaac Hernandez</title>
 <meta name="description" content="An independent campaign concept for Ghia Le Spritz. Pick a flavor, set the time and save a citrus clock invitation.">
-<meta property="og:image" content="https://isaacsight.com/assets/ghia.jpg">
+<meta property="og:image" content="https://isaacsight.com/assets/ghia-hand.webp">
 <link rel="stylesheet" href="/style.css?v=12"><script defer src="/site.js?v=5"></script>
 <style>
 .pitch{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding-block:4vw}
@@ -11,7 +11,7 @@ canvas{width:100%;display:block}
 .fields label{font-size:14px;min-width:0}.fields input,.fields select,#save{width:100%;background:transparent;color:inherit;font:16px Text,sans-serif;padding:12px;border:1px solid;border-radius:6px;margin-top:4px}
 #save{background:var(--accent);cursor:pointer;border-radius:30px;margin-bottom:12px}.note{font-size:13px}
 .rollout{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding-block:50px;border-top:1px solid;margin-top:36px}.rollout h2{font-size:clamp(34px,4vw,72px);line-height:1.04;letter-spacing:-.04em}.rollout p{margin-bottom:20px}
-@media(max-width:780px){.pitch,.rollout{grid-template-columns:1fr}.pitch{padding-top:30px}.pitch>div{display:contents}.pitch canvas{grid-row:4}.fields{margin:0}.pitch h1{margin:0}.pitch{gap:18px}}
+@media(max-width:780px){.pitch,.rollout{grid-template-columns:1fr}.pitch{padding-top:30px}.pitch>div{display:contents}.pitch canvas{grid-row:5}.fields{margin:0}.pitch h1{margin:0}.pitch{gap:18px}}
 #share{width:100%;background:#073f35;color:#fff;border:0;padding:14px;border-radius:40px;font:inherit;cursor:pointer;margin-bottom:6px}
 #share:not([hidden])+#save{background:transparent}
 .scene{display:grid;grid-template-columns:3fr 2fr;margin:36px 0 10px}
@@ -22,28 +22,45 @@ canvas{width:100%;display:block}
 .coaster small{font:4cqw Arial,sans-serif}
 #invite{scroll-margin-top:16px}.rollout h3{font-size:23px;letter-spacing:-.03em;margin-bottom:8px}
 @media(max-width:780px){.scene{grid-template-columns:1fr}.mat{padding:10%}.pitch canvas{width:min(100%,36vh);justify-self:center}.pitch h1{font-size:clamp(46px,12.5vw,75px)}.pitch{gap:14px}.pitch>.intro-copy{display:contents}}
+#usual{padding-block:48px 10px;border-top:1px solid}
+#usual video{width:100%;display:block;background:#073f35;aspect-ratio:16/9}
+#usual .film-title{display:flex;justify-content:space-between;align-items:baseline;gap:22px;margin-bottom:20px}
+#usual h2{font:italic clamp(48px,6vw,95px)/1 Georgia,serif;letter-spacing:-.06em}
+#usual p{font-size:15px;max-width:60ch}
+#usual .film-notes{display:flex;gap:18px;justify-content:space-between;margin:16px 0 32px}
+#usual a{border-bottom:1px solid;align-self:flex-start}
+.sides{display:grid;grid-template-columns:3fr 2fr;align-items:stretch;margin-top:34px}
+.sides>img{object-fit:cover;width:100%;height:100%}
+@media(max-width:800px){.sides{grid-template-columns:1fr}#usual .film-title,#usual .film-notes{flex-direction:column;gap:14px}#usual{padding-top:28px}}
 </style></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="signature" href="/" aria-label="Isaac Hernandez home">Isaac<br>Hernandez<span class="signature-mark">✳</span></a><span class="header-note">Art director, Los Angeles<br>Brand · Packaging · Film</span><nav aria-label="Main navigation"><a href="/#clients">Work</a><a href="/brands.html">Brands</a><a href="/films.html">Films</a><a href="/campaigns.html">Concepts</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></header>
 
 <main id="main" class="wrap"><section class="pitch" id="invite"><div>
 <span class="eyebrow">Ghia Le Spritz / Independent concept</span>
 <h1>Meet me at six.</h1>
-<p>For the friend you keep meaning to see. Pick a Le Spritz flavor, set a time and send the invite.</p>
+<p>For the friend you keep meaning to see. Pick their usual Le Spritz, set a time and send the invite.</p><p><a style="border-bottom:1px solid" href="#usual">Watch The Usual · 6 seconds ↓</a></p>
 <div class="fields">
-<label>Flavor<select><option>Blood Orange</option><option selected>Lime &amp; Salt</option><option>Ghia-Ginger</option></select></label>
+<label>Their usual<select><option>Blood Orange</option><option selected>Lime &amp; Salt</option><option>Ghia-Ginger</option></select></label>
 <label>Time<select id="hour"><option value="4">4 PM</option><option value="5">5 PM</option><option value="6" selected>6 PM</option><option value="7">7 PM</option><option value="8">8 PM</option><option value="9">9 PM</option></select></label>
 <label>Date<input id="day" maxlength="22" placeholder="Friday"></label>
 <label>Place<input id="place" maxlength="32" placeholder="The corner café" autocomplete="off"></label></div>
 <div><button type="button" hidden id="share">Share invitation ↗</button><button type="button" id="save">Save invitation ↓</button><p class="note">1080 × 1350 PNG · Made on your device. No sign-up.</p><p class="note" id="feedback" role="status"></p></div></div>
 <canvas width="1080" height="1350" role="img">A citrus clock invitation.</canvas></section>
+<section id="usual" aria-labelledby="film-name">
+<div class="film-title"><h2 id="film-name">The Usual</h2><span class="eyebrow">Ghia Le Spritz / Independent film · 00:06</span></div>
+<video controls playsinline preload="none" poster="/assets/ghia-hand.webp" src="/assets/ghia-usual.mp4" aria-label="The Usual, a six-second spot without dialogue" aria-describedby="usual-story"></video>
+<div class="film-notes"><p id="usual-story">A coaster asks “The usual?” One friend passes the other a Lime &amp; Salt without asking what they want. “You remembered.”</p><a href="#invite">Invite a friend ↑</a></div>
+</section>
 <section class="rollout"><h2>“Soon” is a terrible time to meet.</h2><div><p>Every long-running group chat has a version of “we should catch up soon.” I wanted Ghia, a nonalcoholic apéritif, to give two friends an easy way to pick a time before dinner.</p><p>The twelve wedges of a citrus slice become the hours on a clock. The poster sets a time. The coaster lets you change it. Tap or scan the coaster to try it.</p></div></section>
-<div class="scene"><img src="/assets/ghia-window.webp" width="1536" height="1024" loading="lazy" alt="Lime and Salt poster in a café window"><div class="mat"><a class="coaster" href="#invite" aria-label="Make your own Ghia invitation"><span>GHIA / LE SPRITZ</span><b>Bring a friend.</b><img width="600" height="600" src="/assets/ghia-qr.png" alt="Scan to open the invitation maker"><small>Scan to set a date.</small></a></div></div>
-<p class="note">01 / Proposed café placement · AI-generated window mockup and scannable coaster prototype</p>
+<img loading="lazy" src="/assets/ghia-window.webp" width="1536" height="1024" alt="Poster with a lime clock in a café window">
+<p class="note">01 / The window · Proposed café placement</p>
+<div class="sides"><img loading="lazy" src="/assets/ghia-usual.webp" width="1672" height="941" alt="The usual? printed on a lime coaster beside a dish of olives"><div class="mat"><a class="coaster" href="#invite" aria-label="Make your own Ghia invitation"><span>GHIA / LE SPRITZ</span><b>Bring a friend.</b><img width="600" height="600" src="/assets/ghia-qr.png" alt="Scan to open the invitation maker"><small>Scan to set a date.</small></a></div></div>
+<p class="note">02 / The coaster · A question on the front, an invitation on the back. Tap or scan the code.</p>
 <section class="rollout"><h2>Same table.<br>Next Friday.</h2><div>
 <h3>01 / Start at the table</h3><p>For a two-Friday pilot at one LA café, I’d put the poster in the window and a coaster under every Le Spritz. Scanning it would open the invitation with the café name and next Friday already filled in.</p>
 <h3>02 / Give friends a reason to return</h3><p>I’d propose a small plate of olives to share when two guests show an invite and order two Le Spritz drinks between five and seven. The café would approve the offer and set a limit before launch.</p>
 <h3>03 / Count visits</h3><p>Staff would ring in the offer with a dedicated till button. I’d report redeemed invitations and compare Le Spritz orders with the same hours on the previous two Fridays. A saved image alone can’t tell us who came in.</p></div></section>
 <img loading="lazy" src="/assets/ghia.jpg" width="1800" height="1000" alt="Blood Orange, Lime and Salt, and Ghia-Ginger posters for five, six and seven">
-<section class="rollout"><h2>Pick a time.<br>Bring a friend.</h2><div><p>Art direction, campaign concept and interactive design by Isaac Hernandez. The invitation maker works now. Add your own meeting spot before sharing. The café pilot and offer are proposals only. Ghia has not commissioned or endorsed this project.</p>
+<section class="rollout"><h2>Pick a time.<br>Bring a friend.</h2><div><p>Art direction, campaign concept and interactive design by Isaac Hernandez. The spot uses AI-generated stills and motion. The café and packaging images are concept mockups. The invitation maker works now. Add your own meeting spot before sharing. The café pilot and offer are proposals only. Ghia has not commissioned or endorsed this project.</p>
 <a class="campaign-cta" href="mailto:isaacsight@gmail.com?subject=Campaign%20inquiry">Talk about a campaign ↗</a></div></section></main>
 <footer class="site-footer wrap"><span>Isaac Hernandez © 2026</span><a href="/campaigns.html">More concepts ↗</a><a href="#main">Back to top</a></footer>
 <script src="/projects/ghia.js?v=2"></script></body></html>
