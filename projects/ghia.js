@@ -29,8 +29,8 @@ function label(){
   ctx.globalAlpha=1;ctx.translate(0,-8);ctx.scale(2.42,2.42);ctx.translate(-95,-41)
   paths.forEach(p=>ctx.fill(p));ctx.restore()
  }
- function print(str,x,y,size,w,font='bold Arial'){
-  ctx.fillStyle='#102e2b';ctx.textAlign='center'
+ function print(str,x,y,size,w,font='bold Arial',textColor='#102e2b'){
+  ctx.fillStyle=textColor;ctx.textAlign='center'
   ctx.font=font.replace('Arial',size+'px Arial').replace('Georgia',size+'px Georgia');ctx.fillText(str,x,y,w)
  }
  for(const x of [1024,0,2048]){
@@ -40,7 +40,7 @@ function label(){
   print('8 FL OZ   /   237 ML',x+195,1397,21,198)
   ctx.save();ctx.translate(x-130,218);ctx.rotate(-.26)
   ctx.fillStyle=ink;ctx.beginPath();ctx.roundRect(-217,-63,434,126,63);ctx.fill()
-  print(msg.value.trim()||'The usual?',0,19,60,390,'italic Georgia');ctx.restore()
+  print(msg.value.trim()||'The usual?',0,19,60,390,'italic Georgia',state.ink===4?'#fff4de':'#102e2b');ctx.restore()
  }
  texture.needsUpdate=true
 }
