@@ -1,0 +1,45 @@
+const canvas=document.querySelector('canvas'), c=canvas.getContext('2d'), pi=Math.PI
+const flavor=document.querySelector('select'), place=document.querySelector('#place'), day=document.querySelector('#day'), hour=document.querySelector('#hour')
+const inks=[
+ ['#ffb6ae','#ee3d18','#61132c','#fff0c7'],
+ ['#f3ef9c','#9bbd38','#073f35','#fff9db'],
+ ['#ffc452','#fd7922','#562335','#fff2d1']
+]
+function draw(){
+ const [paper,fruit,ink,cream]=inks[flavor.selectedIndex]
+ function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+ function dot(x,y,r,color){c.beginPath();c.arc(x,y,r,0,pi*2);c.fillStyle=color;c.fill()}
+ function type(str,y,size,color=ink,face='bold Georgia,serif'){
+  c.font=face.replace('Georgia',size+'px Georgia').replace('Arial',size+'px Arial')
+  c.fillStyle=color;c.textAlign='center';c.fillText(str,540,y,965)
+ }
+ rect(0,0,1080,1350,paper)
+ for(let i=0;i<20;i++)for(let j=0;j<2;j++)rect(i*54,1242+j*54,54,54,(i+j)%2?ink:cream)
+ type('G H I A     /     L E   S P R I T Z     •     '+flavor.value.toUpperCase(),76,29,ink,'bold Arial')
+ type('Meet me at',232,162,ink,'italic Georgia,serif')
+ const n=+hour.value
+ type(['','','','','four.','five.','six.','seven.','eight.','nine.'][n],405,222)
+ c.save();c.translate(540,744)
+ dot(14,21,300,ink);dot(0,0,300,ink);dot(0,0,294,fruit);dot(0,0,270,cream)
+ for(let i=0;i<12;i++){
+  c.rotate(pi/6);c.beginPath();c.arc(0,0,251,-.235,.235);c.lineTo(27,3);c.lineTo(27,-3);c.closePath();c.fillStyle=fruit;c.fill()
+  for(let j=0;j<5;j++){
+   c.save();c.rotate((j-2)*.079);c.beginPath();c.ellipse(174+(j%2)*21,0,31+9*Math.cos(i+j),3,0,0,2*pi);c.fillStyle=cream;c.globalAlpha=.43;c.fill();c.restore()
+  }
+  dot(282,0,8,ink)
+ }
+ for(const [a,h,w] of [[0,231,17],[n*pi/6,162,24]]){
+  c.save();c.rotate(a);rect(-w,-h,w*2,h+28,ink);dot(0,-h,w,ink);c.restore()
+ }
+ dot(0,0,38,ink);dot(0,0,14,cream)
+ c.restore()
+ type((day.value.trim()||'Friday')+'  /  '+n+' PM',1134,52,ink,'bold Arial')
+ type(place.value.trim()||'My place',1210,64,ink,'italic Georgia,serif')
+ const img=c.getImageData(0,0,1080,1350),d=img.data
+ for(let i=0;i<d.length;i+=4){let g=(Math.random()-.5)*19;for(let j=0;j<3;j++)d[i+j]+=g}
+ c.putImageData(img,0,0)
+ canvas.setAttribute('aria-label',flavor.value+' invitation, '+(day.value||'Friday')+' at '+n+' PM, '+(place.value||'My place'))
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',draw))
+document.querySelector('#save').onclick=()=>{const a=document.createElement('a');a.download='meet-me-ghia.png';a.href=canvas.toDataURL();a.click()}
+draw()
