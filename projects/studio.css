@@ -42,3 +42,12 @@ fieldset{margin:18px 0}.options button{font-size:13px}.colors{gap:12px}
 @media(max-height:620px){.set{position:relative}html{scroll-padding-top:12px}#usual{scroll-margin-top:0}}
 .colors button[aria-pressed=true]{background:var(--swatch)}
 @media(max-width:460px){.motion span{max-width:96px;text-align:center;line-height:1.15}.set .motion button{font-size:12px}.set .motion{bottom:8px}}
+
+.panel{padding-block:clamp(22px,3vh,38px)}
+.panel fieldset{margin:16px 0}
+.panel h1{font-size:clamp(52px,5vw,84px);margin:8px 0}
+.set.night{color:#fffbed}
+.night button{border-color:#ffffff8c;background:#14182d66}
+.night button[aria-pressed=true]{background:#fffbed;color:#16152c}
+@media(max-width:840px){.panel h1{font-size:46px}.panel .kicker{display:block;font-size:10px}.panel{padding-top:18px}}
+@media(max-width:370px){#light button{font-size:12px;padding-inline:1px}}

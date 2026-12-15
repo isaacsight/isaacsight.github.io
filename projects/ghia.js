@@ -6,7 +6,10 @@ const palettes=[
  ['Plum','#59223d','#ffc4b4'],['Melon','#ff927a','#6b1927'],['Midnight','#102f36','#effadb']]
 const papers=[['Lemon','#f1e99d'],['Peach','#ffc0a0'],['Sky','#b7d5f0'],['Petal','#f2bdda'],['Oat','#eddcc8'],['Mint','#abdec4']]
 const flavors=['Lime & Salt','Ghia-Ginger','Blood Orange']
-let state={flavor:0,ink:0,pattern:0,back:0}
+let state={flavor:0,ink:0,pattern:0,back:0,light:1}
+const overrides=new Set()
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let turn=null
 const logo=await fetch('/assets/studio/ghia.svg').then(r=>r.text())
 const paths=[...new DOMParser().parseFromString(logo,'image/svg+xml').querySelectorAll('path')].map(p=>new Path2D(p.getAttribute('d')))
 const pi=Math.PI, map=document.createElement('canvas')
@@ -38,9 +41,31 @@ function label(){
   print(flavors[state.flavor].toUpperCase(),x+195,1312,38,248)
   print('NON-ALCOHOLIC',x+195,1358,23,198)
   print('8 FL OZ   /   237 ML',x+195,1397,21,198)
+  if(x!==1024)continue
   ctx.save();ctx.translate(x-130,218);ctx.rotate(-.26)
   ctx.fillStyle=ink;ctx.beginPath();ctx.roundRect(-217,-63,434,126,63);ctx.fill()
-  print(msg.value.trim()||'The usual?',0,19,60,390,'italic Georgia',state.ink===4?'#fff4de':'#102e2b');ctx.restore()
+  print('The usual?',0,19,60,390,'italic Georgia',state.ink===4?'#fff4de':'#102e2b');ctx.restore()
+ }
+ const line=msg.value.trim()||'You remembered.'
+ const words=line.split(/\s+/)
+ const rows=[]
+ for(const word of words){
+  if(rows.length && (rows.at(-1)+' '+word).length<=10)rows[rows.length-1]+=' '+word
+  else if(word.length>11){
+   const letters=Array.from(word)
+   const n=Math.ceil(letters.length/Math.ceil(letters.length/10))
+   while(letters.length)rows.push(letters.splice(0,n).join(''))
+  }else rows.push(word)
+ }
+ for(const x of [0,2048]){
+  ctx.save();ctx.translate(x,768)
+  ctx.fillStyle=ink;ctx.beginPath();ctx.roundRect(-365,-495,730,990,315);ctx.fill()
+  const dark=state.ink===4?'#fff4de':'#102e2b'
+  print('G H I A',0,-310,43,380,'bold Arial',dark)
+  const step=Math.min(155,490/rows.length)
+  rows.forEach((str,i)=>print(str,0,step*(i-(rows.length-1)/2)+35,step*.94,546,'italic Georgia',dark))
+  print(flavors[state.flavor].toUpperCase(),0,346,33,390,'bold Arial',dark)
+  ctx.restore()
  }
  texture.needsUpdate=true
 }
@@ -64,7 +89,23 @@ function panel(x,y,z,w,h,power){
 panel(-4,2,3,2,12,5);panel(4,0,2,1,11,3);panel(2,0,4,1,10,.02);panel(0,5,0,6,4,5);panel(-3,0,-4,3,9,4)
 const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(env).texture;pm.dispose()
 }
-const sun=new T.DirectionalLight(0xfff4de,2.3);sun.position.set(-4,6,4);scene.add(sun,new T.HemisphereLight(0xfffee9,0xdec8a9,.56))
+const sun=new T.DirectionalLight(),rim=new T.DirectionalLight(),sky=new T.HemisphereLight()
+scene.add(sun,rim,sky)
+const setups=[
+ {key:[0xffca84,3.65,-5,2,2],edge:[0xffb057,4.7,4,1,-3],fill:[0xffefd4,0xb96539,.59],env:.59,angle:.52},
+ {key:[0xfff4de,2.3,-4,6,4],edge:[0xffffff,.45,4,2,-2],fill:[0xfffee9,0xdec8a9,.56],env:1,angle:0},
+ {key:[0xe2e6ff,2.65,-1,2,5],edge:[0xff746d,6.4,5,2,-3],fill:[0x9ebaff,0x483367,.42],env:.37,angle:-.36}
+]
+function illuminate(){
+ const look=setups[state.light]
+ for(const [obj,[color,power,x,y,z]] of [[sun,look.key],[rim,look.edge]]){
+  obj.color.set(color);obj.intensity=power;obj.position.set(x,y,z)
+ }
+ sky.color.set(look.fill[0]);sky.groundColor.set(look.fill[1]);sky.intensity=look.fill[2]
+ scene.environmentIntensity=look.env
+ scene.environmentRotation.y=look.angle
+ $('.set').classList.toggle('night',state.light===2)
+}
 const can=new T.Group();scene.add(can)
 const metal=new T.MeshStandardMaterial({color:0xe5e5e5,metalness:.94,roughness:.24})
 const shade=new T.MeshStandardMaterial({color:0x686862,metalness:.83,roughness:.38})
@@ -84,13 +125,13 @@ function ring(r,t,y,m=metal,parent=can){
 ring(.875,.048,2.385);ring(.834,.042,-2.377);ring(.786,.018,2.36,shade);ring(.727,.014,2.353)
 mesh(new T.CylinderGeometry(.88,.89,.08,96),metal,2.305)
 mesh(new T.CylinderGeometry(.84,.84,.06,96),metal,-2.355)
-const hole=mesh(new T.CylinderGeometry(.29,.29,.015,48),shade,2.349);hole.position.z=.392;hole.scale.x=.88
+const hole=mesh(new T.CylinderGeometry(.29,.29,.015,48),shade.clone(),2.349);hole.position.z=.392;hole.scale.x=.88
 const tab=new T.Group();tab.position.y=2.38;can.add(tab)
 const grip=ring(.183,.054,.011,metal,tab);grip.position.z=-.28;grip.scale.y=1.42
 const tongue=mesh(new T.CylinderGeometry(.175,.175,.044,40),metal,.009,tab);tongue.position.z=.073
 mesh(new T.CylinderGeometry(.058,.058,.075,32),shade,2.41)
 const dropGeometry=new T.SphereGeometry(1,7,6)
-const dew=new T.InstancedMesh(dropGeometry,new T.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.38,roughness:.06,metalness:.87}),540)
+const dew=new T.InstancedMesh(dropGeometry,new T.MeshStandardMaterial({color:0xedfaff,transparent:true,opacity:.48,roughness:.09,metalness:.76}),540)
 const dummy=new T.Object3D()
 let seed=353
 function random(){seed=seed*16807%2147483647;return seed/2147483647}
@@ -103,13 +144,29 @@ can.add(dew)
 let yaw=0,pitch=.19,spin=false,opened=false,opening=0,drag,frame=0,prev=0,roll=-.14
 const bg=document.createElement('canvas');bg.width=bg.height=1024
 const paper=new T.CanvasTexture(bg);paper.colorSpace=T.SRGBColorSpace;scene.background=paper
-function backdrop(){
- let b=bg.getContext('2d'),color=papers[state.back][1];b.fillStyle=color;b.fillRect(0,0,1024,1024)
- const light=b.createLinearGradient(0,0,1024,1024);light.addColorStop(0,'#ffffff61');light.addColorStop(.52,'#ffffff00');light.addColorStop(1,'#6d392f32')
- b.fillStyle=light;b.fillRect(0,0,1024,1024)
- b.save();b.translate(536,860);b.scale(1,.15)
- const shadow=b.createRadialGradient(0,0,0,0,0,287);shadow.addColorStop(0,'#54331c66');shadow.addColorStop(1,'#54331c00')
- b.fillStyle=shadow;b.fillRect(-300,-300,600,600);b.restore();paper.needsUpdate=true
+function backdrop(pair=false){
+ const b=bg.getContext('2d'),color=papers[state.back][1]
+ function fill(style){b.fillStyle=style;b.fillRect(0,0,1024,1024)}
+ function wash(gradient,stops){for(const [t,col] of stops)gradient.addColorStop(t,col);fill(gradient)}
+ fill(color)
+ if(state.light===0){
+  wash(b.createLinearGradient(70,0,610,1024),[[0,'#57261ea8'],[.18,'#74331977'],[.22,'#ffca6a4a'],[.5,'#fff8cd66'],[.76,'#ff9f315c'],[.79,'#7e391479'],[1,'#673517aa']])
+  wash(b.createLinearGradient(0,160,1000,0),[[0,'#ffce8090'],[.7,'#df712523'],[1,'#5c211b44']])
+ }else if(state.light===2){
+  wash(b.createRadialGradient(500,450,35,480,495,675),[[0,'#24193770'],[.6,'#131326cd'],[1,'#080b1bf5']])
+  wash(b.createLinearGradient(0,0,1024,820),[[0,'#4256bb46'],[.52,'#00000000'],[1,'#fb425b4d']])
+ }else{
+  wash(b.createLinearGradient(0,0,1024,1024),[[0,'#ffffff61'],[.52,'#ffffff00'],[1,'#6d392f32']])
+ }
+ for(const cx of pair?[310,714]:[514]){
+  b.save();b.translate(cx,pair?795:860)
+  if(state.light===0){b.rotate(-.13);b.scale(1.65,.18);b.translate(96,0)}
+  else b.scale(pair?.71:1,.15)
+  const shadow=b.createRadialGradient(0,0,0,0,0,287)
+  shadow.addColorStop(0,['#4a231b98','#54331c66','#080614e0'][state.light]);shadow.addColorStop(1,'#25122300')
+  b.fillStyle=shadow;b.fillRect(-300,-300,600,600);b.restore()
+ }
+ paper.needsUpdate=true
 }
 const bubbles=Array.from({length:40},(_,i)=>{
  const o=mesh(dropGeometry,new T.MeshBasicMaterial({color:0xffffff,transparent:true}),0,can)
@@ -122,7 +179,10 @@ function paint(){
   const scale=Math.min(h*.72/1536,w*.78/1024)
   card.save();card.translate(w/2,h/2);card.scale(scale,scale)
   card.shadowColor='#0004';card.shadowBlur=30;card.shadowOffsetY=20
-  card.drawImage(map,512,0,1024,1536,-512,-768,1024,1536)
+  if(msg.value.trim()){
+   card.drawImage(map,1536,0,512,1536,-512,-768,512,1536)
+   card.drawImage(map,0,0,512,1536,0,-768,512,1536)
+  }else card.drawImage(map,512,0,1024,1536,-512,-768,1024,1536)
   card.restore()
   return
  }
@@ -131,9 +191,32 @@ function paint(){
  hole.material.color.set(opening>.52?0x161c18:0x686862)
  renderer.render(scene,cam)
 }
+let audio
+function tabSound(){
+ if(!window.AudioContext)return
+ try{
+  audio??=new AudioContext()
+  if(audio.state==='suspended')audio.resume().catch(()=>{})
+  const now=audio.currentTime
+  const noise=audio.createBuffer(1,Math.floor(audio.sampleRate*.65),audio.sampleRate)
+  const data=noise.getChannelData(0)
+  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
+  for(const [delay,freq,volume,decay] of [[0,2350,.16,.035],[.08,1240,.22,.04],[.09,5600,.066,.55]]){
+   const start=now+delay,src=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain()
+   src.buffer=noise;filter.type='bandpass';filter.frequency.value=freq
+   gain.gain.setValueAtTime(volume,start);gain.gain.exponentialRampToValueAtTime(.0001,start+decay)
+   src.connect(filter).connect(gain).connect(audio.destination);src.start(start);src.stop(start+decay)
+  }
+ }catch{}
+}
 let burst=0
 function animate(now){
  frame=0;const dt=Math.min((now-prev)/1000,.05);prev=now
+ if(turn){
+  const t=Math.min(1,Math.max(0,(now-turn.start)/490))
+  yaw=turn.from+(turn.to-turn.from)*t*t*(3-2*t)
+  if(t===1){yaw=turn.target;turn=null}
+ }
  if(spin&&!drag)yaw+=dt*.84
  opening+=Math.sign(+opened-opening)*Math.min(dt*3.8,Math.abs(+opened-opening))
  let age=(now-burst)/1000
@@ -144,7 +227,7 @@ function animate(now){
   o.scale.setScalar(.013+i%4*.009);o.material.opacity=.95-t*1.45
  })
  paint()
- if((spin&&!document.hidden)||opening!==+opened||(burst&&age<1))request()
+ if(turn||(spin&&!document.hidden)||opening!==+opened||(burst&&age<1))request()
 }
 function request(){if(!frame)frame=requestAnimationFrame(animate)}
 function camera(w,h){
@@ -153,15 +236,15 @@ function camera(w,h){
 }
 function size(){let w=stage.clientWidth,h=stage.clientHeight;if(gl){renderer.setSize(w,h,false);camera(w,h)}else{canvas.width=w*2;canvas.height=h*2}request()}
 new ResizeObserver(size).observe(stage)
-const keys=['flavor','ink','pattern','back']
+const keys=['flavor','ink','pattern','back','light']
 function update(){
  keys.forEach(k=>[...$('#'+k).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===state[k]))))
  $('#count').textContent=msg.value.length+' / 22'
  if(gl){$('#rotate').setAttribute('aria-pressed',String(spin));$('#rotate').textContent=spin?'Ⅱ  Pause':'↻  Spin'
  $('#open').textContent=opened?'Close tab':'Pop tab ↗'}
  $('#status').textContent=''
- canvas.setAttribute('aria-label',[flavors[state.flavor],palettes[state.ink][0],$('#pattern').children[state.pattern].textContent,msg.value||'The usual?',papers[state.back][0]+' background'].join(', '))
- label();backdrop();request()
+ canvas.setAttribute('aria-label',[flavors[state.flavor],palettes[state.ink][0],$('#pattern').children[state.pattern].textContent,msg.value||'The usual?',papers[state.back][0]+' background',$('#light').children[state.light].textContent].join(', '))
+ label();illuminate();backdrop();request()
 }
 for(const key of keys){
  const box=$('#'+key)
@@ -170,15 +253,19 @@ for(const key of keys){
  }
  Array.from(box.children).forEach((b,i)=>b.onclick=()=>{
   state[key]=i
-  if(key==='flavor'){state.ink=i;state.back=i;opened=false;yaw=0;pitch=.19}
+  if(key==='ink'||key==='back')overrides.add(key)
+  if(key==='flavor'){
+   for(const k of ['ink','back'])if(!overrides.has(k))state[k]=i
+   turn=null;opened=false;yaw=0;pitch=.19
+  }
   update()
  })
 }
 if(gl){
-function move(x,y){yaw+=x;pitch=Math.max(-.6,Math.min(1.04,pitch+y));request()}
+function move(x,y){turn=null;yaw+=x;pitch=Math.max(-.6,Math.min(1.04,pitch+y));request()}
 stage.onpointerdown=e=>{
  if(!e.isPrimary)return
- stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];spin=false;update()
+ turn=null;stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];spin=false;update()
 }
 stage.onpointermove=e=>{
  if(!drag||!stage.hasPointerCapture(e.pointerId))return
@@ -189,10 +276,10 @@ stage.onkeydown=e=>{
  const d={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key]
  if(d){e.preventDefault();move(...d)}
 }
-$('#rotate').onclick=()=>{spin=!spin;update()}
+$('#rotate').onclick=()=>{turn=null;spin=!spin;update()}
 $('#open').onclick=()=>{
- opened=!opened
- if(opened){yaw=0;pitch=.52;spin=false;burst=performance.now()}else pitch=.19
+ turn=null;opened=!opened
+ if(opened){tabSound();yaw=0;pitch=.52;spin=false;burst=performance.now()}else pitch=.19
  update()
 }
 let tap
@@ -204,14 +291,38 @@ stage.addEventListener('pointerup',e=>{
 })
 }
 $('#reset').onclick=()=>{
- state={flavor:0,ink:0,pattern:0,back:0};msg.value='';yaw=0;pitch=.19;spin=opened=false;update()
+ state={flavor:0,ink:0,pattern:0,back:0,light:1};overrides.clear();turn=null;msg.value='';yaw=0;pitch=.19;spin=opened=false;update()
 }
-msg.oninput=()=>{yaw=0;spin=false;update()}
+msg.oninput=()=>{
+ spin=opened=false;pitch=.11
+ const target=msg.value.trim()?pi:0
+ const delta=Math.atan2(Math.sin(target-yaw),Math.cos(target-yaw))
+ if(reduced.matches||!gl){yaw=target;turn=null}
+ else if(turn?.target!==target)turn={start:performance.now(),from:yaw,to:yaw+delta,target}
+ update()
+}
 $('#download').onclick=()=>{
  const ratio=renderer?.getPixelRatio()
  if(gl){
  renderer.setPixelRatio(1);renderer.setSize(1600,2000,false);camera(1600,2000)}else{canvas.width=1600;canvas.height=2000}
- paint()
+ if(gl){
+  const pair=!!msg.value.trim()
+  const copy=pair?can.clone():null
+  const original=can.rotation.clone()
+  const visible=bubbles.map(o=>o.visible)
+  bubbles.forEach(o=>o.visible=false)
+  can.rotation.set(.12,0,-.10,'ZXY')
+  if(pair){
+   can.scale.setScalar(.83);can.position.x=-1.19
+   copy.scale.setScalar(.83);copy.position.x=1.19;copy.rotation.set(.12,pi,.1,'ZXY')
+   copy.children.slice(-bubbles.length).forEach(o=>o.visible=false)
+   scene.add(copy);backdrop(true)
+  }
+  renderer.render(scene,cam)
+  if(copy){scene.remove(copy);copy.traverse(o=>{if(o.isInstancedMesh)o.dispose()});backdrop()}
+  can.scale.setScalar(1);can.position.x=0;can.rotation.copy(original)
+  bubbles.forEach((o,i)=>o.visible=visible[i])
+ }else paint()
  canvas.toBlob(blob=>{
   if(!blob){$('#status').textContent='Please try saving again.';return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ghia-studio.png';a.click()
