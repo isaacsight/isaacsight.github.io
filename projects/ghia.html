@@ -1,112 +1,39 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meet me at six. Ghia concept by Isaac Hernandez</title>
-<meta name="description" content="An independent campaign concept for Ghia Le Spritz. Pick a flavor, set the time and save a citrus clock invitation.">
-<meta property="og:image" content="https://isaacsight.com/assets/ghia-hand.webp">
-<link rel="stylesheet" href="/style.css?v=12"><script defer src="/site.js?v=5"></script>
-<meta property="og:title" content="Meet me at six. A Ghia concept by Isaac Hernandez">
-<meta property="og:description" content="Watch The Usual, a six-second film, then make a personal invitation for a friend.">
+<title>Ghia Can Studio — Isaac Hernandez</title>
+<meta name="description" content="Design a Ghia Le Spritz can in 3D. Choose a flavor, customize the artwork, turn the can and save a studio shot. An independent concept by Isaac Hernandez.">
+<meta property="og:image" content="https://isaacsight.com/assets/studio/cover.jpg">
 <link rel="canonical" href="https://isaacsight.com/projects/ghia.html">
-<style>
-:root{--pine:#073f35;--lime:#f3ef9c;--cream:#faf6e9}
-main{background:var(--cream);color:var(--pine)}
-main p{max-width:52ch;line-height:1.5;text-wrap:pretty}
-main h1,main h2{font:italic clamp(48px,5.9vw,108px)/.98 Georgia,serif;letter-spacing:-.065em;text-wrap:balance}
-main a:not(.coaster){text-decoration:underline;text-underline-offset:5px}
-.kicker{font:600 12px/1.45 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
-.hero{color:var(--lime);background:var(--pine);padding-block:clamp(40px,5vw,96px);display:grid;grid-template-columns:36fr 60fr;gap:4vw;align-items:center}
-.hero h1{font-size:clamp(72px,8.45vw,175px);margin:28px 0;line-height:.88}
-.hero h1 span{display:block;font-style:normal;letter-spacing:-.075em}
-.hero p{color:var(--cream);font-size:clamp(17px,1.45vw,25px);max-width:30ch}
-main .pill{display:inline-flex;align-items:center;gap:18px;background:var(--lime);color:var(--pine);border-radius:40px;padding:13px 23px;text-decoration:none!important;margin-top:26px;font-size:16px}
-.pill:hover{background:white}
-figure{margin:0}video{display:block;width:100%;aspect-ratio:16/9;background:#102c25}
-figcaption,.rail{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:13px 0;font-size:14px;flex-wrap:wrap}
-.hero figcaption{padding-bottom:0}.hero strong{font:italic 25px Georgia,serif}
-.trim{height:28px;background:repeating-conic-gradient(var(--pine) 0 25%,var(--lime) 0 50%) 0 0/28px 28px}
-.split,.maker,.end{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center;padding-block:clamp(48px,6vw,108px)}
-.split p{font-size:clamp(17px,1.45vw,24px)}
-.split p+p{margin-top:14px}
-.placement{display:grid;grid-template-columns:1.5fr 1fr;align-items:stretch}
-.placement>img{height:100%;object-fit:cover}
-.mat{background:#073f35;display:grid;place-items:center;padding:9%}
-.coaster{aspect-ratio:1;width:100%;background:#f3ef9c;color:#073f35;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-7deg);box-shadow:0 5px 0 #c4be79,0 14px 26px #001d1877;container-type:inline-size}
-.coaster img{width:44%;margin-block:1.5%}.coaster b{font:italic 10cqw Georgia,serif}.coaster span{font:bold 3.5cqw Arial,sans-serif;letter-spacing:.08em}
-.coaster small{font:4cqw Arial,sans-serif}
+<link rel="stylesheet" href="/style.css?v=12"><link rel="stylesheet" href="/projects/studio.css">
+<script defer src="/site.js?v=5"></script><script type="module" src="/projects/ghia.js?v=4"></script>
+</head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="signature" href="/" aria-label="Isaac Hernandez home">Isaac<br>Hernandez<span class="signature-mark">✳</span></a><span class="header-note">Art director, Los Angeles<br>Brand · Packaging · Film</span><nav aria-label="Main navigation"><a href="/#clients">Work</a><a href="/brands.html">Brands</a><a href="/films.html">Films</a><a href="/campaigns.html">Concepts</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></header>
 
-.maker{margin-top:4vw;background:#f1e8d6;grid-template-columns:1fr 1fr}
-.maker h2,.end h2{margin:20px 0}.maker h2{font-size:clamp(44px,5vw,92px)}
-.sheet{display:grid;place-items:center}
-canvas{width:min(100%,480px);height:auto;display:block;box-shadow:0 16px 38px #39250826}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
-label,.note{font-size:14px}label{min-width:0}
-input,select,main button{font:16px Text,Arial,sans-serif;color:inherit;background:transparent;border:1px solid #073f3577;padding:12px;width:100%;border-radius:5px;margin-top:6px}
-input:read-only{background:#ffffff55}
-main button{background:var(--pine);color:white;cursor:pointer;border-radius:28px;margin:0 0 12px}
-#share:not([hidden])+#save{background:transparent;color:var(--pine)}
-.modes{display:flex;gap:0;margin:20px 0 12px;border-bottom:1px solid #073f3550}
-.modes button{font-size:15px;width:auto;border-radius:0;background:none;color:inherit;margin:0;padding:9px 12px;border:0;border-bottom:3px solid transparent}
-.modes button[aria-pressed=true]{border-color:var(--pine);font-weight:bold}
-#feedback{font-weight:bold;margin-top:6px}
-.pilot{padding-block:clamp(48px,6vw,108px)}
-.pilot h2{margin:16px 0 32px}.pilot .rail{border-top:1px solid;padding-top:18px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin:22px 0 32px}
-.steps h3{font-size:23px;letter-spacing:-.03em;margin-bottom:10px}
-.end{background:var(--pine);color:var(--cream)}.end h2,.end .kicker{color:var(--lime)}.end p+p{margin-top:18px}
-@media(max-width:850px){
-.hero,.maker,.split,.end,.steps,.placement{grid-template-columns:1fr;gap:24px}
-.hero h1{font-size:clamp(58px,13vw,94px);margin:18px 0}.hero h1 span{display:inline}.hero p{max-width:38ch}
-.hero{padding-block:30px}.hero .pill{margin-top:18px;padding:10px 18px}
-.placement{gap:0}.mat{padding:8%}.coaster{max-width:340px}
-.maker>div:first-child{display:contents}.maker{gap:10px;padding-block:28px}.maker h2{margin:0}.sheet{grid-row:4}
-canvas{width:min(68vw,31svh,300px)}.fields{gap:10px;margin:12px 0 20px}
-.modes{margin-top:0}.steps{gap:24px}figcaption,.rail{font-size:13px}
-}
-@media(max-width:420px){.kicker{font-size:10px}.hero h1{font-size:13.7vw}.modes button{font-size:14px;padding-inline:8px}}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="signature" href="/" aria-label="Isaac Hernandez home">Isaac<br>Hernandez<span class="signature-mark">✳</span></a><span class="header-note">Art director, Los Angeles<br>Brand · Packaging · Film</span><nav aria-label="Main navigation"><a href="/#clients">Work</a><a href="/brands.html">Brands</a><a href="/films.html">Films</a><a href="/campaigns.html">Concepts</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></header>
 
 
 <main id="main">
-<section class="hero wrap" id="usual">
-<div><div class="kicker">Ghia Le Spritz &nbsp; / &nbsp; Independent concept</div>
-<h1>Meet me <span>at six.</span></h1>
-<p>You remember their usual. Now pick a Friday.</p>
-<a class="pill" href="#invite">Make an invitation <span>↓</span></a></div>
-<figure><video controls playsinline preload="none" poster="/assets/ghia-hand.webp" src="/assets/ghia-usual.mp4" aria-label="The Usual. A friend passes over a green Ghia can. The film ends with the words You remembered. No dialogue."></video>
-<figcaption><strong>The Usual</strong><span>00:06 &nbsp; / &nbsp; AI-assisted film</span></figcaption></figure>
-</section>
-<div class="trim"></div>
-<section class="wrap split"><h2>“Soon” is a terrible time to meet.</h2><div><p>We know our friends’ orders by heart. Somehow we still leave the date at “let’s catch up soon.”</p>
-<p>For Ghia’s nonalcoholic Le Spritz, I turned a citrus slice into a clock. The café poster suggests six. The back of a coaster lets you set the time and send it to a friend.</p></div></section>
-<div class="wrap"><div class="placement"><img src="/assets/ghia-window.webp" width="1536" height="1024" alt="A yellow café window poster reads Meet me at six above a lime clock"><div class="mat"><a class="coaster" href="#invite" aria-label="Make your own Ghia invitation"><span>GHIA / LE SPRITZ</span><b>Bring a friend.</b><img width="600" height="600" src="/assets/ghia-qr.png" alt="Scan to open the invitation maker"><small>Scan to set a date.</small></a></div></div>
-<div class="rail"><span>01 &nbsp; / &nbsp; Window poster and coaster back</span><a href="#invite">Try the QR experience ↓</a></div></div>
-<section class="maker wrap" id="invite" aria-labelledby="make-title">
-<div><div class="kicker">Ghia Le Spritz &nbsp; / &nbsp; Invitation maker</div>
-<h2 id="make-title">Their usual?</h2>
-<p>Pick their flavor, a time and a place.</p>
-<div><div class="modes" role="group" aria-label="Invitation type"><button type="button" id="personal" aria-pressed="true">Personal invite</button><button type="button" id="demo" aria-pressed="false">Café demo</button></div>
-<p class="note" id="terms" hidden>Fictional venue · Next Friday, 5–7 PM. Two Le Spritz orders include a shared plate of olives. Sample only.</p>
-<div class="fields">
-<label>Their usual<select><option>Blood Orange</option><option selected>Lime &amp; Salt</option><option>Ghia-Ginger</option></select></label>
-<label>Time<select id="hour"><option value="4">4 PM</option><option value="5">5 PM</option><option value="6" selected>6 PM</option><option value="7">7 PM</option><option value="8">8 PM</option><option value="9">9 PM</option></select></label>
-<label>Date<input id="day" required maxlength="22" placeholder="Friday"></label>
-<label>Place<input id="place" maxlength="32" placeholder="Where will you meet?" required autocomplete="off"></label></div>
-<div><button type="button" hidden id="share">Share invitation ↗</button><button type="button" id="save">Save invitation ↓</button><p class="note">1080 × 1350 PNG · Created on your device.</p><p class="note" id="feedback" role="status"></p></div></div>
+<section id="studio" aria-label="Can studio">
+<div class="set">
+<div class="bar"><span>GHIA &nbsp; / &nbsp; LE SPRITZ</span><button id="reset">Reset ↺</button></div>
+<div id="view" tabindex="0" role="group" aria-label="3D can. Drag or use the arrow keys to rotate.">
+<canvas id="can"></canvas></div>
+<div class="motion"><button id="rotate" aria-pressed="false">↻ &nbsp; Spin</button><span>Drag to turn · Tap to open</span><button id="open">Pop tab ↗</button></div>
 </div>
-<div class="sheet"><canvas width="1080" height="1350" role="img">Citrus clock invitation</canvas></div></section>
-<section class="pilot wrap" id="pilot">
-<div class="kicker">Proposed pilot &nbsp; / &nbsp; One Los Angeles café</div>
-<h2>Same table. Next Friday.</h2>
-<div class="placement" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))"><img loading="lazy" src="/assets/ghia-usual.webp" width="1672" height="941" alt="The usual? printed on a coaster next to a plate of olives"><img loading="lazy" src="/assets/ghia-hand.webp" width="1672" height="941" alt="Two friends exchanging a Lime and Salt Le Spritz"></div>
-<div class="rail"><span>02 &nbsp; / &nbsp; Coaster front and film still</span><a href="#invite" id="try-demo">Try the café demo ↑</a></div>
-<div class="steps"><div><h3>01 / Set the date</h3><p>Seed coasters a week before the first of two Friday events. Each café code would prefill the venue and the next event date. The demo uses a fictional café.</p></div>
-<div><h3>02 / Bring a friend</h3><p>Show the invite at 5, 6 or 7 PM and order two Le Spritz drinks for a plate of olives to share. The café would set the redemption limit and approve the offer before launch.</p></div>
-<div><h3>03 / Count redemptions</h3><p>Log the offer at the till and count Le Spritz orders separately. Compare the same hours on the prior two Fridays. That gives a baseline, but can’t prove the campaign drove extra visits.</p></div></div>
-<img loading="lazy" src="/assets/ghia.jpg" width="1800" height="1000" alt="Three citrus clocks for Blood Orange, Lime and Salt, and Ghia-Ginger">
-<div class="rail">03 &nbsp; / &nbsp; Three flavors, three invitations</div>
+<div class="panel"><div class="kicker">Independent concept &nbsp; / &nbsp; 01</div>
+<h1>Can studio</h1>
+<p>Pick your usual. Give it a new look.</p>
+<fieldset><legend>Flavor</legend><div class="options" id="flavor">
+<button>Lime &amp; Salt</button><button>Ginger</button><button>Blood Orange</button></div></fieldset>
+<fieldset><legend>Label color</legend><div class="colors" id="ink"></div></fieldset>
+<fieldset><legend>Pattern</legend><div class="options" id="pattern">
+<button>Classic</button><button>Stripes</button><button>Check</button><button>Dots</button></div></fieldset>
+<label for="message">Your line <span id="count">0 / 22</span></label>
+<input id="message" maxlength="22" placeholder="The usual?" autocomplete="off">
+<fieldset><legend>Backdrop</legend><div class="colors" id="back"></div></fieldset>
+<button id="download">Save studio shot <span>↓</span></button>
+<div class="bottom"><a href="#usual">Watch the film ↓</a><span>PNG · 1600 × 2000</span></div>
+<p id="status" role="status"></p></div>
 </section>
-<section class="end wrap"><div><div class="kicker">Isaac Hernandez &nbsp; / &nbsp; Los Angeles</div><h2>Planning a launch?</h2>
-<a class="pill" href="mailto:isaacsight@gmail.com?subject=Campaign%20inquiry%20%E2%80%94%20Ghia%20case%20study">Talk about a campaign ↗</a></div>
-<div><p>I developed the campaign idea, directed and edited the six-second film, designed the poster and coaster, and built the invitation maker.</p>
-<p class="note">Independent concept. Ghia has not commissioned or endorsed this work. The stills and motion use AI. The café placements are mockups, and the proposed offer is not live.</p></div></section>
-</main><footer class="site-footer wrap"><span>Isaac Hernandez © 2026</span><a href="/campaigns.html">More concepts ↗</a><a href="#main">Back to top</a></footer>
-<script src="/projects/ghia.js?v=3"></script></body></html>
+<div class="check"></div>
+<section id="usual" class="wrap"><div><div class="kicker">Ghia Le Spritz &nbsp; / &nbsp; 02</div><h2>The Usual</h2><p>You remember their order before they even sit down.</p><p class="credit">Independent concept by Isaac Hernandez. The studio uses illustrated 3D packaging. The six-second film uses AI-generated imagery and motion. Ghia has not commissioned or endorsed this work.</p><a href="#studio">Back to the studio ↑</a></div>
+<figure><video controls playsinline preload="none" poster="/assets/ghia-hand.webp" src="/assets/ghia-usual.mp4" aria-label="The Usual. A friend passes over a green Ghia can. The film ends with the words You remembered. No dialogue."></video>
+<figcaption><strong>The Usual</strong><span>00:06 &nbsp; / &nbsp; AI-assisted film</span></figcaption></figure></section>
+</main><footer class="site-footer wrap"><a href="/campaigns.html">More concepts ↗</a><a href="mailto:isaacsight@gmail.com?subject=Interactive%20campaign">Talk about a campaign ↗</a></footer></body></html>
