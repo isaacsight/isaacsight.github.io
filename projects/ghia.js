@@ -5,7 +5,15 @@ const inks=[
  ['#f3ef9c','#9bbd38','#073f35','#fff9db'],
  ['#ffc452','#fd7922','#562335','#fff2d1']
 ]
+const friday=new Date()
+friday.setDate(friday.getDate()+((5-friday.getDay()+7)%7||7))
+day.value=friday.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})
+let pending
 function draw(){
+ cancelAnimationFrame(pending)
+ pending=requestAnimationFrame(render)
+}
+function render(){
  const [paper,fruit,ink,cream]=inks[flavor.selectedIndex]
  function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
  function dot(x,y,r,color){c.beginPath();c.arc(x,y,r,0,pi*2);c.fillStyle=color;c.fill()}
@@ -34,12 +42,29 @@ function draw(){
  dot(0,0,38,ink);dot(0,0,14,cream)
  c.restore()
  type((day.value.trim()||'Friday')+'  /  '+n+' PM',1134,52,ink,'bold Arial')
- type(place.value.trim()||'My place',1210,64,ink,'italic Georgia,serif')
+ type(place.value.trim()||'The corner café',1210,64,ink,'italic Georgia,serif')
  const img=c.getImageData(0,0,1080,1350),d=img.data
  for(let i=0;i<d.length;i+=4){let g=(Math.random()-.5)*19;for(let j=0;j<3;j++)d[i+j]+=g}
  c.putImageData(img,0,0)
- canvas.setAttribute('aria-label',flavor.value+' invitation, '+(day.value||'Friday')+' at '+n+' PM, '+(place.value||'My place'))
+ canvas.setAttribute('aria-label',flavor.value+' invitation, '+(day.value||'Friday')+' at '+n+' PM, '+(place.value||'The corner café'))
 }
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',draw))
-document.querySelector('#save').onclick=()=>{const a=document.createElement('a');a.download='meet-me-ghia.png';a.href=canvas.toDataURL();a.click()}
+document.querySelector('#save').onclick=()=>{render();const a=document.createElement('a');a.download='meet-me-ghia.png';a.href=canvas.toDataURL();a.click()}
 draw()
+
+const share=document.querySelector('#share'), feedback=document.querySelector('#feedback')
+const png=blob=>new File([blob],'meet-me-ghia.png',{type:'image/png'})
+if(navigator.share && navigator.canShare?.({files:[png('')]})){
+ share.hidden=false
+ share.onclick=async()=>{
+  feedback.textContent=''
+  try{
+   render()
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+   if(!blob) throw Error('PNG unavailable')
+   await navigator.share({files:[png(blob)]})
+  }catch(error){
+   if(error.name!=='AbortError') feedback.textContent='Use Save invitation to attach the image to your message.'
+  }
+ }
+}
