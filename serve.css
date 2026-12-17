@@ -23,3 +23,11 @@
 .sv-tools output{font:14px monospace}
 .sv-layers{padding-top:0}
 @media(max-width:900px){.sv-grid{grid-template-columns:100%;gap:16px}.sv-stage{grid-column:1;grid-row:2}#serve button{font-size:12px;padding:10px 9px}#serve .eyebrow{font-size:11px;padding-bottom:20px}}
+#serve .sv-screen b{inset:0;display:grid;place-items:center;font-size:13cqw;letter-spacing:-.015em;background:rgba(4,12,22,.68)}
+#serve .sv-screen b[hidden]{display:none}
+.sv-tools input{height:32px;cursor:ew-resize}
+#serve .sv-steps{gap:5px 10px}
+#serve .sv-steps button{margin:0}
+#serve .sv-steps button[aria-current=true]{border-color:currentColor;background:#e8ff65}
+#serve .sv-tools button{min-height:40px}
+#serve .sv-tools{gap:6px}
