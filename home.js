@@ -1,12 +1,6 @@
 (()=>{
  const $=s=>document.querySelector(s)
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- const intro=$('.intro')
- intro.onpointermove=e=>{
-  if(e.pointerType!=='mouse'||reduce.matches)return
-  intro.style.setProperty('--travel',((e.clientX/window.innerWidth-.5)*26)+'px')
- }
- intro.onpointerleave=()=>intro.style.removeProperty('--travel')
  const view=$('#view')
  view.dataset.mini=''
  function loadCan(){

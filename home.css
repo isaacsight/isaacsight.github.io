@@ -1,7 +1,6 @@
 [hidden]{display:none!important}
 .intro{padding-block:24px 32px}
 .intro h1{font-size:min(14vw,24vh,258px);margin-top:26px}
-.intro h1 .second-line{transform:translateX(var(--travel,0));transition:transform .35s ease-out}
 .intro-bottom{grid-template-columns:minmax(0,490px) 86px;margin:24px 0 0 16.4vw;align-items:center;gap:5vw}
 .intro-bottom p:first-child{font-size:clamp(17px,1.38vw,23px);line-height:1.34;letter-spacing:-.02em;text-wrap:pretty}
 .intro .round-link{height:86px;width:86px;line-height:1.15}
