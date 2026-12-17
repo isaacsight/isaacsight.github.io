@@ -72,7 +72,13 @@ document.querySelectorAll('details').forEach(section => {
       p.vx*=0.86; p.vy*=0.86; p.x+=p.vx*dt; p.y+=p.vy*dt;
       var sp=Math.min(1.8,1+Math.sqrt(p.vx*p.vx+p.vy*p.vy)*0.08);        // moving dots swell a little
       ctx.fillStyle=tint(k,p.i,p.j); ctx.beginPath(); ctx.arc(p.x,p.y,p.r*sp,0,6.2832); ctx.fill(); } }
-  function draw(now){ var k=inks[ink]; ctx.fillStyle=k.bg; ctx.fillRect(0,0,W,H);
+  var visible=true;
+  if('IntersectionObserver' in window)new IntersectionObserver(function(entries){
+    var next=entries[0].isIntersecting;
+    if(next && !visible && started) requestAnimationFrame(draw);
+    visible=next;
+  }).observe(cv);
+  function draw(now){ if(!visible)return; var k=inks[ink]; ctx.fillStyle=k.bg; ctx.fillRect(0,0,W,H);
     ({particles:particles,halftone:halftone,ascii:ascii,slices:slices,wave:wave})[modes[mode]](now,k);
     ripples=ripples.filter(function(rp){ return now-rp.t<1600; }); requestAnimationFrame(draw); }
 })();

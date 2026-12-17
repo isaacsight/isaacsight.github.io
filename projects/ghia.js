@@ -1,6 +1,6 @@
 import * as T from '/assets/studio/three.js'
 const $=s=>document.querySelector(s)
-const stage=$('#view'), canvas=$('#can'), msg=$('#message')
+const stage=$('#view'), canvas=$('#can'), msg=$('#message')||{value:''}
 const palettes=[
  ['Olive','#4f772e','#f9eb74'],['Vermilion','#c72e1d','#fff0d8'],['Cobalt','#214fbc','#ffb15e'],
  ['Plum','#59223d','#ffc4b4'],['Melon','#ff927a','#6b1927'],['Midnight','#102f36','#effadb']]
@@ -74,6 +74,7 @@ cam.position.set(0,0,14)
 const gl=canvas.getContext('webgl2',{antialias:true,alpha:true,preserveDrawingBuffer:true})
 const renderer=gl && new T.WebGLRenderer({context:gl,canvas,antialias:true,alpha:true,preserveDrawingBuffer:true})
 if(!gl){
+ if(!$('.motion'))throw new Error('Preview requires WebGL');
  $('.motion').textContent='Flat label preview · 3D unavailable'
  stage.setAttribute('aria-label','Flat artwork preview')
  stage.style.touchAction='auto'
@@ -236,6 +237,38 @@ function camera(w,h){
 }
 function size(){let w=stage.clientWidth,h=stage.clientHeight;if(gl){renderer.setSize(w,h,false);camera(w,h)}else{canvas.width=w*2;canvas.height=h*2}request()}
 new ResizeObserver(size).observe(stage)
+if(stage.hasAttribute('data-mini')){
+ const set=stage.parentElement
+ const swatches=[...set.querySelectorAll('.swatches button')]
+ function select(i){
+  state.flavor=state.ink=state.back=i
+  swatches.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
+  canvas.setAttribute('aria-label','Ghia '+flavors[i])
+  yaw=0;pitch=.19;turn=null
+  label();illuminate();backdrop();request()
+ }
+ swatches.forEach((button,i)=>button.onclick=()=>select(i))
+ stage.onpointerdown=e=>{
+  if(!e.isPrimary)return
+  stage.setPointerCapture(e.pointerId);drag=e.clientX
+ }
+ stage.onpointermove=e=>{
+  if(drag===null||drag===undefined||!stage.hasPointerCapture(e.pointerId))return
+  yaw+=(e.clientX-drag)*.014;drag=e.clientX;request()
+ }
+ stage.onlostpointercapture=()=>drag=null
+ stage.onkeydown=e=>{
+  if(['ArrowRight','ArrowLeft'].includes(e.key)){
+   e.preventDefault();yaw+=e.key==='ArrowRight'?.3:-.3;request()
+  }
+ }
+ select(0)
+ stage.hidden=false
+ stage.tabIndex=0
+ set.querySelector('.fallback').hidden=true
+ set.querySelector('.swatches').hidden=set.querySelector('.turn').hidden=false
+ size()
+}else{
 const keys=['flavor','ink','pattern','back','light']
 function update(){
  keys.forEach(k=>[...$('#'+k).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===state[k]))))
@@ -333,3 +366,5 @@ $('#download').onclick=()=>{
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)request()})
 update();size()
+
+}
