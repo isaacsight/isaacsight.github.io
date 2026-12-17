@@ -12,7 +12,6 @@
 - Note: client work is marked as client work (Kéan Coffee). Everything else is self-initiated concept work, not commissioned. Where imagery, footage or sound was generated with AI models under Isaac's direction, the project notes say so.
 
 ## Start here
-- [Creative retainers](https://isaacsight.com/retainers/): Ongoing art direction, packaging, motion and interactive design. Monthly plans from $1,500.
 - [Home](https://isaacsight.com/): client work, films, concept brands, about and contact
 - [Built with Claude Code](https://isaacsight.com/claude-code.html): what Isaac builds with Claude Code. A custom MCP server for Ableton Live, this site and its automated checks, WebGL and three.js pieces, render pipelines and deploys
 - [Brand work](https://isaacsight.com/brands.html): identity, packaging and web. Client work for Kéan Coffee, then the concept brands Third Steep, Offcut, Evenfall and Low Tide Ding Co. (a surfboard repair shop in Bali)
