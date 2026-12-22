@@ -31,3 +31,4 @@
 #serve .sv-steps button[aria-current=true]{border-color:currentColor;background:#e8ff65}
 #serve .sv-tools button{min-height:40px}
 #serve .sv-tools{gap:6px}
+.sv-link{text-decoration:underline;text-underline-offset:5px}
