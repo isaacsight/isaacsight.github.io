@@ -38,6 +38,14 @@
   item.addEventListener('pointerenter',preview)
   item.addEventListener('focus',preview)
  }
+ const jobs=document.querySelectorAll('.job'),picks=document.querySelectorAll('.jobs button')
+ function pick(n){
+  jobs.forEach((job,i)=>job.hidden=i!==n)
+  picks.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===n)))
+ }
+ picks.forEach((btn,i)=>btn.onclick=()=>pick(i))
+ $('.jobs').hidden=false
+ pick(0)
  const buttons=document.querySelectorAll('.switch button')
  function show(interactive){
   $('#analog').hidden=interactive

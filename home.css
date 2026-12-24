@@ -81,7 +81,7 @@ figure{margin:0}
 .browse span{font-size:12px}.browse a{gap:10px}
 }
 @media(max-width:760px){
-.intro h1{font-size:17.7vw}.intro-bottom{margin:22px 0 0;grid-template-columns:1fr 80px;gap:16px}
+.intro h1{font-size:16.2vw}.intro-bottom{margin:22px 0 0;grid-template-columns:1fr 80px;gap:16px}
 .intro-bottom p:first-child{font-size:15px}.intro .round-link{width:78px;height:78px;grid-row:1}
 .features,.screening,.capabilities,.browse,.bio{grid-template-columns:1fr}
 .ghia{grid-row:auto}.set{aspect-ratio:1/1.12}.features{gap:36px;margin-top:4px}
@@ -97,3 +97,30 @@ figure{margin:0}
 #contact{grid-template-columns:1fr;gap:20px}
 }
 @media(max-width:380px){.browse span{max-width:88px}.turn{font-size:11px}.swatches span{font-size:12px}.links{gap:10px}}
+/* how it works: one finished piece, every step credited; lime = Isaac's decision */
+#how{padding-top:12px;padding-bottom:clamp(64px,6vw,96px)}
+#how mark,.job .me b{background:var(--accent);color:inherit;padding:2px 7px;margin-left:-7px}
+#how .section-rule mark{margin:0}
+.jobs{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:32px}
+.jobs button{border:0;background:none;color:var(--muted);padding:6px 0;cursor:pointer;font-size:clamp(20px,1.85vw,34px);letter-spacing:-.035em;border-bottom:2px solid transparent}
+.jobs button:hover{color:var(--ink)}
+.jobs [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.job{display:grid;grid-template-columns:1fr 1.2fr;gap:6vw;align-items:start}
+.jobs[hidden]~.job+.job{margin-top:56px}
+.job img{aspect-ratio:1.8;object-fit:cover}
+.job-link{display:inline-block;margin-top:12px;text-decoration:underline;text-underline-offset:5px}
+.job ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.job li{display:grid;grid-template-columns:minmax(130px,.42fr) 1fr;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:clamp(16px,1.3vw,22px);line-height:1.4}
+.job li b{font-weight:400;justify-self:start}
+.job li span{text-wrap:pretty}
+#code{padding-top:clamp(60px,6vw,112px)}
+.code-list a{display:grid;grid-template-columns:1fr 1.2fr 90px;gap:4vw;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.code-list h3{font-size:clamp(25px,2.5vw,48px);letter-spacing:-.045em;line-height:1.1}
+.code-list p{color:var(--muted);max-width:49ch}
+.code-list span{text-align:right;font-size:14px;color:var(--muted)}
+.code-list a:hover h3,.job a:hover h3{color:#6840b5}
+@media(max-width:760px){
+.jobs{gap:4px 20px;margin-bottom:22px}.jobs button{font-size:19px;padding:9px 0}
+.job{grid-template-columns:1fr;gap:24px}.job li{grid-template-columns:112px 1fr;gap:12px}
+.code-list a{grid-template-columns:1fr auto;gap:6px 16px}.code-list p{grid-row:2;grid-column:1/-1;font-size:14px}
+}
