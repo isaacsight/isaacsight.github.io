@@ -18,6 +18,7 @@
   .w { display: inline-block; opacity: 0; transform-origin: 50% 80%; }
   .c { left: 0; right: 0; text-align: center; }
   /* play mode (?play=1): the pack shot runs live and the visitor moves the seam */
+  html:has(body.play), body.play { overflow: hidden; }
   body.play { background: #fbf5ef; }
   body.play #stage { width: 100vw; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
   #knob { display: none; position: absolute; top: 50%; width: 11cqw; height: 11cqw; margin: -5.5cqw 0 0 -5.5cqw; border-radius: 50%; background: #fff; box-shadow: 0 0.6cqw 2.4cqw rgba(20, 10, 40, 0.28); align-items: center; justify-content: center; font: 500 4.2cqw/1 'DM Mono', monospace; color: #1b1230; pointer-events: none; }
