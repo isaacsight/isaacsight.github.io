@@ -55,7 +55,7 @@
   stage.append(live)
  }
  // How it works: one project at a time; making-of films play in view and light up their current step
- const jobs=[...document.querySelectorAll('.job')],picks=document.querySelectorAll('.jobs button')
+ const jobs=[...document.querySelectorAll('.job')],picks=document.querySelectorAll('#how .jobs button')
  let current=0,inView=false
  const films=jobs.map(job=>job.querySelector('video'))
  function run(){
@@ -91,7 +91,7 @@
   film.onplay=()=>{delete film.dataset.stopped}
  })
  picks.forEach((btn,i)=>btn.onclick=()=>pick(i))
- $('.jobs').hidden=false
+ $('#how .jobs').hidden=false
  pick(0)
  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;run()},{threshold:.2}).observe($('#how'))
  if('IntersectionObserver' in window&&!reduce.matches){
@@ -100,8 +100,22 @@
  }
  for(const box of document.querySelectorAll('.compare')){
   const range=box.querySelector('input')
-  range.oninput=()=>box.style.setProperty('--x',range.value+'%')
+  range.oninput=()=>{
+   box.style.setProperty('--x',range.value+'%')
+   box.dataset.side=range.value<18?'on':range.value>82?'free':''
+  }
  }
+ // One room: each model shows its own pair, without the line and with it
+ const models=document.querySelectorAll('#rooms .jobs button'),free=document.querySelectorAll('#rooms img:not(.on)'),directed=document.querySelectorAll('#rooms img.on')
+ models.forEach((btn,n)=>btn.onclick=()=>{
+  models.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===n));free[i].hidden=directed[i].hidden=i!==n})
+  $('#rooms-line').textContent=btn.dataset.line
+  // start where that model's directed room can be seen
+  const range=$('#rooms input')
+  range.value=btn.dataset.x||50
+  range.oninput()
+ })
+ $('#rooms .jobs').hidden=false
  const buttons=document.querySelectorAll('.switch button')
  function show(interactive){
   $('#analog').hidden=interactive
