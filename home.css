@@ -101,7 +101,7 @@ figure{margin:0}
 .intro{display:grid;grid-template-columns:1.45fr 1fr;gap:5vw;align-items:center;padding-block:32px 48px}
 .intro h1{font-size:min(10.4vw,24vh,205px);line-height:.94;margin:0;white-space:nowrap}
 .intro .second-line{margin-left:.55em}
-.intro-copy p{font-size:clamp(17px,1.45vw,25px);line-height:1.38;letter-spacing:-.02em;max-width:34ch;margin-top:28px;text-wrap:pretty}
+.intro :is(.intro-copy,.live-copy) p{font-size:clamp(17px,1.45vw,25px);line-height:1.38;letter-spacing:-.02em;max-width:34ch;margin-top:28px;text-wrap:pretty}
 .intro .actions{margin-top:24px}
 .live{justify-self:end;width:min(100%,64vh)}
 .live-stage{position:relative;aspect-ratio:4/5;overflow:hidden;background:#fbf5ef}
@@ -169,7 +169,7 @@ figure{margin:0}
 @media(max-width:760px){
 .intro{grid-template-columns:1fr;gap:26px;padding-block:24px 36px}
 .intro h1{font-size:17.4vw}
-.intro-copy p{font-size:16px;margin-top:18px}
+.intro :is(.intro-copy,.live-copy) p{font-size:16px;margin-top:18px}
 .live{width:100%;justify-self:stretch}
 .model-row{grid-template-columns:repeat(3,72vw);overflow-x:auto;margin:0 calc(-1*var(--pad));padding:0 var(--pad);scroll-snap-type:x proximity;scroll-padding:var(--pad)}
 .model-row a{scroll-snap-align:start}
