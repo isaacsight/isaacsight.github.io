@@ -1,8 +1,10 @@
 (()=>{
  const root=document.querySelector('.rewind'),pin=root.querySelector('.pin')
  const stages=[...root.querySelectorAll('.stage')],last=stages.length-1
- const pics=stages.map(s=>s.querySelector('.pic')),films=stages.map(s=>s.querySelector('video'))
+ const films=stages.map(s=>s.querySelector('video'))
  const marks=[...root.querySelectorAll('.rail button')],[pause,sound]=root.querySelectorAll('.play button')
+ // on phones each stage rests on its picture first, then its words slide up
+ const phone=matchMedia('(max-width: 760px)')
  const still=matchMedia('(prefers-reduced-motion: reduce)')
  // one ground colour per stage, from the picture itself, ending on the site's own paper
  const grounds=[[28,33,112],[248,142,152],[250,196,104],[186,189,192],[250,249,246]]
@@ -10,16 +12,19 @@
  root.style.setProperty('--n',last)
  root.classList.add('on')
  const ease=x=>x*x*(3-2*x),clamp=x=>Math.min(1,Math.max(0,x))
+ const length=()=>phone.matches?last+.75:last
  function draw(){
   const box=root.getBoundingClientRect()
   shown=box.bottom>0
-  const p=clamp(-box.top/(box.height-innerHeight))*last
+  const p=clamp(-box.top/(box.height-pin.offsetHeight))*length()
   // each stage wipes down over the one before it, then rests
-  const t=stages.map((_,i)=>i?(still.matches?+(p>i-.5):ease(clamp((p-i+.8)/.6))):1)
+  const t=stages.map((_,i)=>!i?1:phone.matches?(still.matches?+(p>i-.12):ease(clamp((p-i+.25)/.25))):still.matches?+(p>i-.5):ease(clamp((p-i+.8)/.6)))
   t.forEach((v,i)=>{
    const e=v*114
-   pics[i].style.setProperty('--c',v===1?'none':`polygon(0 0,100% 0,100% ${e-14}%,0 ${e}%)`)
-   pics[i].style.visibility=v>0&&!(t[i+1]===1)?'visible':'hidden'
+   stages[i].style.setProperty('--c',v===1?'none':`polygon(0 0,100% 0,100% ${e-14}%,0 ${e}%)`)
+   stages[i].style.visibility=v>0&&!(t[i+1]===1)?'visible':'hidden'
+   const up=clamp((p-i-.12)/.3)
+   stages[i].style.setProperty('--up',still.matches?+(up>0):ease(up))
   })
   const n=t.findLastIndex(v=>v>.5),k=t.findLastIndex(v=>v>0),a=grounds[Math.max(0,k-1)],b=grounds[k]
   root.style.setProperty('--g',`rgb(${b.map((c,i)=>Math.round(a[i]+(c-a[i])*clamp((t[k]-.3)/.4)))})`)
@@ -48,11 +53,11 @@
  const later=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw()})}}
  addEventListener('scroll',later,{passive:true})
  addEventListener('resize',later)
- const go=i=>scrollTo({top:root.offsetTop+(root.offsetHeight-innerHeight)*i/last,behavior:still.matches?'auto':'smooth'})
- marks.forEach((m,i)=>m.onclick=()=>go(i))
+ const go=p=>scrollTo({top:root.offsetTop+(root.offsetHeight-pin.offsetHeight)*p/length(),behavior:still.matches?'auto':'smooth'})
+ marks.forEach((m,i)=>m.onclick=()=>go(i&&phone.matches?i+.5:i))
  root.querySelector('.back').onclick=()=>go(1)
- pause.onclick=()=>{stopped=!stopped;pause.textContent=stopped?'Play':'Pause';draw()}
- sound.onclick=()=>{loud=!loud;sound.textContent=loud?'Sound off':'Sound on';draw()}
- if(stopped)pause.textContent='Play'
+ pause.onclick=()=>{stopped=!stopped;pause.textContent=stopped?'Play':'Pause';pause.classList.toggle('stopped',stopped);draw()}
+ sound.onclick=()=>{loud=!loud;sound.textContent=loud?'Sound off':'Sound on';sound.classList.toggle('loud',loud);draw()}
+ if(stopped){pause.textContent='Play';pause.classList.add('stopped')}
  draw()
 })()
